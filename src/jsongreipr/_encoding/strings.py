@@ -7,10 +7,10 @@ _ASCII_CHARS = r'["\\\x00-\x1f\x7f-\U0010ffff]'
 _ESCAPE_ASCII = re.compile(_ASCII_CHARS)
 _ESCAPE_ASCII_RUN = re.compile(_ASCII_CHARS + _ASCII_CHARS + "*")
 _ESCAPE_UNICODE = re.compile(r'["\\\x00-\x1f\ud800-\udfff]')
-_ESCAPE_REMAINING = re.compile(r'[\x00-\x07\x0b\x0e-\x1f\ud800-\udfff]')
+_ESCAPE_REMAINING = re.compile(r"[\x00-\x07\x0b\x0e-\x1f\ud800-\udfff]")
 _SHORT = {
     "\\": r"\\",
-    '"': r'\"',
+    '"': r"\"",
     "\b": r"\b",
     "\f": r"\f",
     "\n": r"\n",
@@ -61,8 +61,8 @@ def _escape_ascii_runs(text: str) -> str:
             return "".join(cached_escape(char) for char in run)
         # The run contains only characters requiring escapes. Encoding in UTF-16
         # preserves isolated surrogates and emits supplementary pairs in order.
-        escaped = (
-            r"\u" + run.encode("utf-16-be", "surrogatepass").hex(" ", 2).replace(" ", r"\u")
+        escaped = r"\u" + run.encode("utf-16-be", "surrogatepass").hex(" ", 2).replace(
+            " ", r"\u"
         )
         # All temporary escapes are complete code units; shorten the seven
         # special forms without interpreting any of the original text again.

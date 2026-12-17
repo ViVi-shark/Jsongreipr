@@ -13,8 +13,7 @@ def _expected(text: str, ascii_only: bool) -> str:
     if not ascii_only:
         # The library also escapes raw surrogate code points in Unicode mode.
         result = "".join(
-            f"\\u{ord(char):04x}" if 0xD800 <= ord(char) <= 0xDFFF else char
-            for char in result
+            f"\\u{ord(char):04x}" if 0xD800 <= ord(char) <= 0xDFFF else char for char in result
         )
     return result
 
@@ -30,7 +29,7 @@ def test_escape_paths_and_boundaries() -> None:
         controls,
         (controls + difficult) * 5,
         "ASCII / " * 128,
-        "a\n\\\"" * 128,
+        'a\n\\"' * 128,
         "雪😀\n" * 128,
         "日本語" * 128,
         "a" * 100 + "\u2603" + "b" * 100,
