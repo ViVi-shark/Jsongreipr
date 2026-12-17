@@ -61,6 +61,8 @@ def test_verify_allows_unconfigured_repository(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("version", "target", "tag", "repo", "owner", "success"),
     [
+        ("0.1.0rc1", "github", "v0.1.0rc1", "example/jsongreipr", "Example", True),
+        ("0.1.0rc1", "github", "v0.1.0rc1", "other/jsongreipr", "Example", False),
         ("0.1.0rc1", "testpypi", "v0.1.0rc1", "example/jsongreipr", "Example", True),
         ("0.1.0rc1", "pypi", "v0.1.0rc1", "example/jsongreipr", "Example", False),
         ("0.1.0", "pypi", "v0.1.0", "example/jsongreipr", "Example", True),

@@ -18,6 +18,7 @@
 - CPython 3.11〜3.15 を検証対象とする。
 - ISC ライセンス。
 - wheel と sdist、GitHub Actions による検査、PyPI Trusted Publishing を用いた公開手順を用意する。
+- 検証済みの wheel・sdist・チェックサムを GitHub Release に自動添付し、内容の異なる既存アセットへの上書きを防ぐ。
 
 ### 既知の制約
 

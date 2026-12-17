@@ -32,7 +32,7 @@ def validate(root: Path, *, target: str, tag: str | None, repository: str | None
         raise ValueError("The release must have no runtime dependencies")
     if tag is not None and tag != f"v{version}":
         raise ValueError(f"Expected tag v{version}, received {tag}")
-    if target not in {"verify", "testpypi", "pypi"}:
+    if target not in {"verify", "github", "testpypi", "pypi"}:
         raise ValueError("Unknown release target")
 
     pending: list[str] = []
@@ -66,7 +66,9 @@ def validate(root: Path, *, target: str, tag: str | None, repository: str | None
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--target", choices=("verify", "testpypi", "pypi"), default="verify")
+    parser.add_argument(
+        "--target", choices=("verify", "github", "testpypi", "pypi"), default="verify"
+    )
     parser.add_argument("--tag")
     parser.add_argument("--repository")
     args = parser.parse_args()

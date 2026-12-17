@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Release target (verify does not publish)
+        description: Release target (verify does not publish; github attaches only)
         type: choice
         options:
           - verify
+          - github
           - testpypi
           - pypi
         default: verify
@@ -108,9 +109,32 @@ jobs:
           uv run --locked coverage run -m pytest
           uv run --locked coverage report
 
+  publish-github:
+    if: inputs.target != 'verify'
+    needs: [build, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release-artifacts
+          path: release-artifact
+      - name: Attach verified files to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: "1"
+        run: |
+          python3 -m scripts.publish_github_assets --artifact release-artifact \
+            --tag "$GITHUB_REF_NAME" --repository "$GITHUB_REPOSITORY"
+
   publish-test:
     if: inputs.target == 'testpypi'
-    needs: [build, verify]
+    needs: [build, verify, publish-github]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: testpypi
@@ -130,7 +154,7 @@ jobs:
 
   publish-production:
     if: inputs.target == 'pypi'
-    needs: [build, verify]
+    needs: [build, verify, publish-github]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: pypi
