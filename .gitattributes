@@ -1,0 +1,5 @@
+# Keep checked-out source bytes consistent across release-verification runners.
+* text=auto eol=lf
+*.whl -text
+*.zip -text
+*.gz -text

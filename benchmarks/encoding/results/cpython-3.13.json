@@ -1,0 +1,1683 @@
+{
+  "python": "3.13.5",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "jsongreipr": "0.1.0.dev4",
+  "repeats": 3,
+  "rows": [
+    {
+      "case": "scalar",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 2,
+      "calls_per_sample": 6200,
+      "seconds_per_call": [
+        2.639497580613322e-06,
+        2.601483548430899e-06,
+        2.6691956451295774e-06
+      ],
+      "median_seconds": 2.639497580613322e-06,
+      "peak_traced_bytes": 1667
+    },
+    {
+      "case": "scalar",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 2,
+      "calls_per_sample": 7132,
+      "seconds_per_call": [
+        1.6244547111112904e-06,
+        1.569236960215156e-06,
+        1.548540942179407e-06
+      ],
+      "median_seconds": 1.569236960215156e-06,
+      "peak_traced_bytes": 1238
+    },
+    {
+      "case": "scalar",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 2,
+      "calls_per_sample": 4777,
+      "seconds_per_call": [
+        3.494726815955765e-06,
+        3.5730529621306095e-06,
+        3.5519683901590558e-06
+      ],
+      "median_seconds": 3.5519683901590558e-06,
+      "peak_traced_bytes": 3339
+    },
+    {
+      "case": "scalar",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 2,
+      "calls_per_sample": 5609,
+      "seconds_per_call": [
+        2.6174230700911706e-06,
+        2.5502959528840043e-06,
+        2.6208637902965826e-06
+      ],
+      "median_seconds": 2.6174230700911706e-06,
+      "peak_traced_bytes": 1683
+    },
+    {
+      "case": "array-1000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 4890,
+      "calls_per_sample": 76,
+      "seconds_per_call": [
+        0.0004280948026306712,
+        0.0004572696973654226,
+        0.0004239287894733934
+      ],
+      "median_seconds": 0.0004280948026306712,
+      "peak_traced_bytes": 66301
+    },
+    {
+      "case": "array-1000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 4890,
+      "calls_per_sample": 584,
+      "seconds_per_call": [
+        4.6068059931906036e-05,
+        4.455067123251566e-05,
+        4.9112323629848506e-05
+      ],
+      "median_seconds": 4.6068059931906036e-05,
+      "peak_traced_bytes": 6928
+    },
+    {
+      "case": "array-1000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 4890,
+      "calls_per_sample": 145,
+      "seconds_per_call": [
+        0.00029031340000074124,
+        0.00022265045517370113,
+        0.00022510657931104953
+      ],
+      "median_seconds": 0.00022510657931104953,
+      "peak_traced_bytes": 4096
+    },
+    {
+      "case": "array-1000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 4890,
+      "calls_per_sample": 63,
+      "seconds_per_call": [
+        0.000652007111107701,
+        0.0006604509523842555,
+        0.0007268249365075636
+      ],
+      "median_seconds": 0.0006604509523842555,
+      "peak_traced_bytes": 2932
+    },
+    {
+      "case": "array-100000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 688890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.041456821000338095,
+        0.04840607400001318,
+        0.05669405499975255
+      ],
+      "median_seconds": 0.04840607400001318,
+      "peak_traced_bytes": 6903173
+    },
+    {
+      "case": "array-100000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 688890,
+      "calls_per_sample": 5,
+      "seconds_per_call": [
+        0.004079324199938128,
+        0.004276245000073686,
+        0.005353989000013826
+      ],
+      "median_seconds": 0.004276245000073686,
+      "peak_traced_bytes": 743530
+    },
+    {
+      "case": "array-100000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 688890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.0235054259997014,
+        0.02428235700017467,
+        0.020956713000032323
+      ],
+      "median_seconds": 0.0235054259997014,
+      "peak_traced_bytes": 4102
+    },
+    {
+      "case": "array-100000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 688890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.050603453000348964,
+        0.05042190099993604,
+        0.052190886000062164
+      ],
+      "median_seconds": 0.050603453000348964,
+      "peak_traced_bytes": 2934
+    },
+    {
+      "case": "dict-1000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 22,
+      "seconds_per_call": [
+        0.0013252486363729656,
+        0.001344752090910168,
+        0.0014086897727297169
+      ],
+      "median_seconds": 0.001344752090910168,
+      "peak_traced_bytes": 216318
+    },
+    {
+      "case": "dict-1000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 376,
+      "seconds_per_call": [
+        8.26028138295016e-05,
+        8.30529867014175e-05,
+        8.329092287219301e-05
+      ],
+      "median_seconds": 8.30529867014175e-05,
+      "peak_traced_bytes": 22300
+    },
+    {
+      "case": "dict-1000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 59,
+      "seconds_per_call": [
+        0.000458078322033975,
+        0.0004639524406722897,
+        0.00044557610169511586
+      ],
+      "median_seconds": 0.000458078322033975,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-1000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 17,
+      "seconds_per_call": [
+        0.0015917529999837023,
+        0.0015926408235399697,
+        0.001617729882368354
+      ],
+      "median_seconds": 0.0015926408235399697,
+      "peak_traced_bytes": 87538
+    },
+    {
+      "case": "dict-1000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 33,
+      "seconds_per_call": [
+        0.0008916859394020955,
+        0.000944724999995246,
+        0.0008849099999954915
+      ],
+      "median_seconds": 0.0008916859394020955,
+      "peak_traced_bytes": 148277
+    },
+    {
+      "case": "dict-1000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 370,
+      "seconds_per_call": [
+        8.020817567616964e-05,
+        8.593808378267371e-05,
+        7.956009459564018e-05
+      ],
+      "median_seconds": 8.020817567616964e-05,
+      "peak_traced_bytes": 22300
+    },
+    {
+      "case": "dict-1000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 69,
+      "seconds_per_call": [
+        0.0004543698405804985,
+        0.0004672639275351843,
+        0.0004542871159411215
+      ],
+      "median_seconds": 0.0004543698405804985,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-1000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 27,
+      "seconds_per_call": [
+        0.0011125388518512071,
+        0.0011290764444445948,
+        0.0011747649259295603
+      ],
+      "median_seconds": 0.0011290764444445948,
+      "peak_traced_bytes": 3500
+    },
+    {
+      "case": "dict-1000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 22,
+      "seconds_per_call": [
+        0.001400255272735442,
+        0.0013374957272638064,
+        0.0013641281363602916
+      ],
+      "median_seconds": 0.0013641281363602916,
+      "peak_traced_bytes": 280298
+    },
+    {
+      "case": "dict-1000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 278,
+      "seconds_per_call": [
+        0.00011312224460394488,
+        0.00010870162949679803,
+        0.00010990567266195259
+      ],
+      "median_seconds": 0.00010990567266195259,
+      "peak_traced_bytes": 84314
+    },
+    {
+      "case": "dict-1000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 66,
+      "seconds_per_call": [
+        0.0005172715151536867,
+        0.00047228419696859254,
+        0.000478060333335
+      ],
+      "median_seconds": 0.000478060333335,
+      "peak_traced_bytes": 68076
+    },
+    {
+      "case": "dict-1000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 18,
+      "seconds_per_call": [
+        0.0016536576666668326,
+        0.0016616075555601936,
+        0.0016283151111211838
+      ],
+      "median_seconds": 0.0016536576666668326,
+      "peak_traced_bytes": 151516
+    },
+    {
+      "case": "dict-1000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 31,
+      "seconds_per_call": [
+        0.0009138885483949825,
+        0.0009202847096833378,
+        0.0009422445806458493
+      ],
+      "median_seconds": 0.0009202847096833378,
+      "peak_traced_bytes": 204277
+    },
+    {
+      "case": "dict-1000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 17890,
+      "calls_per_sample": 281,
+      "seconds_per_call": [
+        0.00023096637366646088,
+        0.00011393876512585874,
+        0.00019020498220569189
+      ],
+      "median_seconds": 0.00019020498220569189,
+      "peak_traced_bytes": 84314
+    },
+    {
+      "case": "dict-1000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 61,
+      "seconds_per_call": [
+        0.0005646787377059571,
+        0.00047723398360116723,
+        0.0004613976721347932
+      ],
+      "median_seconds": 0.00047723398360116723,
+      "peak_traced_bytes": 68076
+    },
+    {
+      "case": "dict-1000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 17890,
+      "calls_per_sample": 26,
+      "seconds_per_call": [
+        0.0011556994230746708,
+        0.0011123914230910697,
+        0.001077436846152033
+      ],
+      "median_seconds": 0.0011123914230910697,
+      "peak_traced_bytes": 75104
+    },
+    {
+      "case": "dict-10000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 2,
+      "seconds_per_call": [
+        0.013264600499951484,
+        0.013784739999891826,
+        0.0151723410001523
+      ],
+      "median_seconds": 0.013784739999891826,
+      "peak_traced_bytes": 2357854
+    },
+    {
+      "case": "dict-10000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 33,
+      "seconds_per_call": [
+        0.0012059028484862101,
+        0.0010978763939419878,
+        0.0008943490606036379
+      ],
+      "median_seconds": 0.0010978763939419878,
+      "peak_traced_bytes": 199939
+    },
+    {
+      "case": "dict-10000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 7,
+      "seconds_per_call": [
+        0.004537371000034389,
+        0.004656961285685871,
+        0.0044174861428863165
+      ],
+      "median_seconds": 0.004537371000034389,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-10000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.016898658000172873,
+        0.01693415099998674,
+        0.016854230999797437
+      ],
+      "median_seconds": 0.016898658000172873,
+      "peak_traced_bytes": 1038058
+    },
+    {
+      "case": "dict-10000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 3,
+      "seconds_per_call": [
+        0.011511134999940017,
+        0.008736450000014884,
+        0.009036892666699714
+      ],
+      "median_seconds": 0.009036892666699714,
+      "peak_traced_bytes": 1510293
+    },
+    {
+      "case": "dict-10000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 39,
+      "seconds_per_call": [
+        0.0007963450512784803,
+        0.000779811923084941,
+        0.0007941137179538297
+      ],
+      "median_seconds": 0.0007941137179538297,
+      "peak_traced_bytes": 199939
+    },
+    {
+      "case": "dict-10000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 3,
+      "seconds_per_call": [
+        0.004575619333384869,
+        0.0046109523333749776,
+        0.004560412666705815
+      ],
+      "median_seconds": 0.004575619333384869,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-10000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 2,
+      "seconds_per_call": [
+        0.011278081999989809,
+        0.01062682999986464,
+        0.0104980114999762
+      ],
+      "median_seconds": 0.01062682999986464,
+      "peak_traced_bytes": 3501
+    },
+    {
+      "case": "dict-10000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.014383307000116474,
+        0.015445407999777672,
+        0.014856270000109362
+      ],
+      "median_seconds": 0.014856270000109362,
+      "peak_traced_bytes": 2997834
+    },
+    {
+      "case": "dict-10000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 22,
+      "seconds_per_call": [
+        0.0014703290908900353,
+        0.001429352272742273,
+        0.0014734738181852497
+      ],
+      "median_seconds": 0.0014703290908900353,
+      "peak_traced_bytes": 861046
+    },
+    {
+      "case": "dict-10000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 5,
+      "seconds_per_call": [
+        0.005177795199961111,
+        0.005404220799937321,
+        0.005554262800069409
+      ],
+      "median_seconds": 0.005404220799937321,
+      "peak_traced_bytes": 644076
+    },
+    {
+      "case": "dict-10000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.016590994000125647,
+        0.0167556119999972,
+        0.01645948599980329
+      ],
+      "median_seconds": 0.016590994000125647,
+      "peak_traced_bytes": 1678037
+    },
+    {
+      "case": "dict-10000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 3,
+      "seconds_per_call": [
+        0.010328335666751324,
+        0.010042951999973107,
+        0.009358621000046696
+      ],
+      "median_seconds": 0.010042951999973107,
+      "peak_traced_bytes": 1963274
+    },
+    {
+      "case": "dict-10000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 188890,
+      "calls_per_sample": 20,
+      "seconds_per_call": [
+        0.0014162914000053206,
+        0.001344720650013187,
+        0.001358663650012204
+      ],
+      "median_seconds": 0.001358663650012204,
+      "peak_traced_bytes": 861046
+    },
+    {
+      "case": "dict-10000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 5,
+      "seconds_per_call": [
+        0.005918182200002775,
+        0.005086732200015831,
+        0.005204134999985399
+      ],
+      "median_seconds": 0.005204134999985399,
+      "peak_traced_bytes": 644076
+    },
+    {
+      "case": "dict-10000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 188890,
+      "calls_per_sample": 2,
+      "seconds_per_call": [
+        0.011449926000068444,
+        0.011471043000028658,
+        0.01114308849992085
+      ],
+      "median_seconds": 0.011449926000068444,
+      "peak_traced_bytes": 723104
+    },
+    {
+      "case": "dict-100000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.159393689999888,
+        0.1607581759999448,
+        0.19844820799971785
+      ],
+      "median_seconds": 0.1607581759999448,
+      "peak_traced_bytes": 22379470
+    },
+    {
+      "case": "dict-100000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 3,
+      "seconds_per_call": [
+        0.008977372999955454,
+        0.008751185333191339,
+        0.008462660666585483
+      ],
+      "median_seconds": 0.008751185333191339,
+      "peak_traced_bytes": 2434375
+    },
+    {
+      "case": "dict-100000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.044605873999898904,
+        0.044888691999858565,
+        0.04463976499982891
+      ],
+      "median_seconds": 0.04463976499982891,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-100000-sort-0-allow-0",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.1732923130002746,
+        0.17803524100008872,
+        0.16973697499997797
+      ],
+      "median_seconds": 0.1732923130002746,
+      "peak_traced_bytes": 10305751
+    },
+    {
+      "case": "dict-100000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.09103791000006822,
+        0.09310443399999713,
+        0.09132135699974242
+      ],
+      "median_seconds": 0.09132135699974242,
+      "peak_traced_bytes": 15071893
+    },
+    {
+      "case": "dict-100000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 3,
+      "seconds_per_call": [
+        0.008214713666802709,
+        0.007843663999968461,
+        0.00820778933333107
+      ],
+      "median_seconds": 0.00820778933333107,
+      "peak_traced_bytes": 2434375
+    },
+    {
+      "case": "dict-100000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.04584921799960284,
+        0.052931096000065736,
+        0.048701676999826304
+      ],
+      "median_seconds": 0.048701676999826304,
+      "peak_traced_bytes": 4196
+    },
+    {
+      "case": "dict-100000-sort-0-allow-1",
+      "options": {
+        "sort_keys": false
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.11565238599996519,
+        0.1106572970002162,
+        0.11312288399994941
+      ],
+      "median_seconds": 0.11312288399994941,
+      "peak_traced_bytes": 3502
+    },
+    {
+      "case": "dict-100000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.1677528949999214,
+        0.15935971499993684,
+        0.17106662900005176
+      ],
+      "median_seconds": 0.1677528949999214,
+      "peak_traced_bytes": 28779450
+    },
+    {
+      "case": "dict-100000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.01665669199974218,
+        0.016885288000139553,
+        0.015798500000073545
+      ],
+      "median_seconds": 0.01665669199974218,
+      "peak_traced_bytes": 8446573
+    },
+    {
+      "case": "dict-100000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.05254266500014637,
+        0.053134017000047606,
+        0.053864476999933686
+      ],
+      "median_seconds": 0.053134017000047606,
+      "peak_traced_bytes": 6404076
+    },
+    {
+      "case": "dict-100000-sort-1-allow-0",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.2078411329998744,
+        0.17782213400005276,
+        0.1821328099999846
+      ],
+      "median_seconds": 0.1821328099999846,
+      "peak_traced_bytes": 16705727
+    },
+    {
+      "case": "dict-100000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.11459947599996667,
+        0.1142128890001004,
+        0.15213701399989077
+      ],
+      "median_seconds": 0.11459947599996667,
+      "peak_traced_bytes": 19484874
+    },
+    {
+      "case": "dict-100000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.01655589099982535,
+        0.017574515999967844,
+        0.01652409300004365
+      ],
+      "median_seconds": 0.01655589099982535,
+      "peak_traced_bytes": 8446573
+    },
+    {
+      "case": "dict-100000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.05649634600013087,
+        0.05549516600012794,
+        0.05515061699998114
+      ],
+      "median_seconds": 0.05549516600012794,
+      "peak_traced_bytes": 6404076
+    },
+    {
+      "case": "dict-100000-sort-1-allow-1",
+      "options": {
+        "sort_keys": true
+      },
+      "allow_duplicate_keys": true,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1988890,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.18352922400026728,
+        0.1221127950002483,
+        0.1237760009998965
+      ],
+      "median_seconds": 0.1237760009998965,
+      "peak_traced_bytes": 7203104
+    },
+    {
+      "case": "depth-20",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 41,
+      "calls_per_sample": 722,
+      "seconds_per_call": [
+        4.244470221598132e-05,
+        4.1120448753307584e-05,
+        4.201672991673207e-05
+      ],
+      "median_seconds": 4.201672991673207e-05,
+      "peak_traced_bytes": 22262
+    },
+    {
+      "case": "depth-20",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 41,
+      "calls_per_sample": 5218,
+      "seconds_per_call": [
+        3.140933307840771e-06,
+        3.0551717133559908e-06,
+        3.1073085473333753e-06
+      ],
+      "median_seconds": 3.1073085473333753e-06,
+      "peak_traced_bytes": 2493
+    },
+    {
+      "case": "depth-20",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 41,
+      "calls_per_sample": 1372,
+      "seconds_per_call": [
+        1.9133295918449746e-05,
+        1.9018509475117808e-05,
+        1.8899219387701704e-05
+      ],
+      "median_seconds": 1.9018509475117808e-05,
+      "peak_traced_bytes": 13997
+    },
+    {
+      "case": "depth-20",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 41,
+      "calls_per_sample": 622,
+      "seconds_per_call": [
+        5.328704340792385e-05,
+        4.652582475892694e-05,
+        4.284358842479726e-05
+      ],
+      "median_seconds": 4.652582475892694e-05,
+      "peak_traced_bytes": 22150
+    },
+    {
+      "case": "depth-80",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 161,
+      "calls_per_sample": 115,
+      "seconds_per_call": [
+        0.0002773014869569085,
+        0.0002797420347831022,
+        0.0002804025043469269
+      ],
+      "median_seconds": 0.0002797420347831022,
+      "peak_traced_bytes": 83958
+    },
+    {
+      "case": "depth-80",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 161,
+      "calls_per_sample": 2538,
+      "seconds_per_call": [
+        7.551396375102168e-06,
+        8.035589440449006e-06,
+        8.07179826645045e-06
+      ],
+      "median_seconds": 8.035589440449006e-06,
+      "peak_traced_bytes": 6115
+    },
+    {
+      "case": "depth-80",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 161,
+      "calls_per_sample": 273,
+      "seconds_per_call": [
+        0.00010997236996368657,
+        0.00011468514651993986,
+        0.00011193040659353032
+      ],
+      "median_seconds": 0.00011193040659353032,
+      "peak_traced_bytes": 45869
+    },
+    {
+      "case": "depth-80",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 161,
+      "calls_per_sample": 108,
+      "seconds_per_call": [
+        0.00027726434259252357,
+        0.0002893509814822647,
+        0.00027975976852050936
+      ],
+      "median_seconds": 0.00027975976852050936,
+      "peak_traced_bytes": 83302
+    },
+    {
+      "case": "ascii-1000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1002,
+      "calls_per_sample": 4143,
+      "seconds_per_call": [
+        6.08050591358091e-06,
+        6.198533188539497e-06,
+        6.118368814859581e-06
+      ],
+      "median_seconds": 6.118368814859581e-06,
+      "peak_traced_bytes": 3733
+    },
+    {
+      "case": "ascii-1000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1002,
+      "calls_per_sample": 8230,
+      "seconds_per_call": [
+        2.2764102065382686e-06,
+        2.328685783684535e-06,
+        2.347990522511716e-06
+      ],
+      "median_seconds": 2.328685783684535e-06,
+      "peak_traced_bytes": 1611
+    },
+    {
+      "case": "ascii-1000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1002,
+      "calls_per_sample": 3767,
+      "seconds_per_call": [
+        5.8244377488609436e-06,
+        5.346879745124067e-06,
+        5.577748075370986e-06
+      ],
+      "median_seconds": 5.577748075370986e-06,
+      "peak_traced_bytes": 4367
+    },
+    {
+      "case": "ascii-1000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1002,
+      "calls_per_sample": 3173,
+      "seconds_per_call": [
+        6.020946107811737e-06,
+        8.80529845574916e-06,
+        6.77438859120565e-06
+      ],
+      "median_seconds": 6.77438859120565e-06,
+      "peak_traced_bytes": 3701
+    },
+    {
+      "case": "unicode-1000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 1335,
+      "calls_per_sample": 474,
+      "seconds_per_call": [
+        6.973609071719539e-05,
+        7.343468143444471e-05,
+        7.556525316481249e-05
+      ],
+      "median_seconds": 7.343468143444471e-05,
+      "peak_traced_bytes": 35120
+    },
+    {
+      "case": "unicode-1000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 1335,
+      "calls_per_sample": 6087,
+      "seconds_per_call": [
+        6.273884507936809e-06,
+        4.532585838658286e-06,
+        4.210371940222457e-06
+      ],
+      "median_seconds": 4.532585838658286e-06,
+      "peak_traced_bytes": 5976
+    },
+    {
+      "case": "unicode-1000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 1335,
+      "calls_per_sample": 3291,
+      "seconds_per_call": [
+        8.425192038917478e-06,
+        7.758307505390154e-06,
+        8.070622607081948e-06
+      ],
+      "median_seconds": 8.070622607081948e-06,
+      "peak_traced_bytes": 8732
+    },
+    {
+      "case": "unicode-1000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 1335,
+      "calls_per_sample": 300,
+      "seconds_per_call": [
+        6.720765333284362e-05,
+        6.741559999985232e-05,
+        6.715270666669918e-05
+      ],
+      "median_seconds": 6.720765333284362e-05,
+      "peak_traced_bytes": 35032
+    },
+    {
+      "case": "unicode-1000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 6668,
+      "calls_per_sample": 75,
+      "seconds_per_call": [
+        0.0004210727333338582,
+        0.0004217545466660037,
+        0.0004332354666682174
+      ],
+      "median_seconds": 0.0004217545466660037,
+      "peak_traced_bytes": 50502
+    },
+    {
+      "case": "unicode-1000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 6668,
+      "calls_per_sample": 4177,
+      "seconds_per_call": [
+        7.883046444834312e-06,
+        8.47590064642172e-06,
+        8.191792674171663e-06
+      ],
+      "median_seconds": 8.191792674171663e-06,
+      "peak_traced_bytes": 7285
+    },
+    {
+      "case": "unicode-1000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 6668,
+      "calls_per_sample": 2755,
+      "seconds_per_call": [
+        9.843648275837007e-06,
+        1.0352189836673103e-05,
+        1.0552651542597802e-05
+      ],
+      "median_seconds": 1.0352189836673103e-05,
+      "peak_traced_bytes": 10041
+    },
+    {
+      "case": "unicode-1000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 6668,
+      "calls_per_sample": 80,
+      "seconds_per_call": [
+        0.0004321763250004551,
+        0.00044370802499997807,
+        0.000476612599999271
+      ],
+      "median_seconds": 0.00044370802499997807,
+      "peak_traced_bytes": 50414
+    },
+    {
+      "case": "ascii-100000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 100002,
+      "calls_per_sample": 90,
+      "seconds_per_call": [
+        0.0003422355555560191,
+        0.00037342187777843113,
+        0.0004285912555537329
+      ],
+      "median_seconds": 0.00037342187777843113,
+      "peak_traced_bytes": 201733
+    },
+    {
+      "case": "ascii-100000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 100002,
+      "calls_per_sample": 207,
+      "seconds_per_call": [
+        0.0001621258840586873,
+        0.00015115369565071467,
+        0.0001555121980675102
+      ],
+      "median_seconds": 0.0001555121980675102,
+      "peak_traced_bytes": 100611
+    },
+    {
+      "case": "ascii-100000",
+      "options": {},
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 100002,
+      "calls_per_sample": 55,
+      "seconds_per_call": [
+        0.0001580928181779613,
+        0.00015790489090828817,
+        0.00015373440000158471
+      ],
+      "median_seconds": 0.00015790489090828817,
+      "peak_traced_bytes": 103367
+    },
+    {
+      "case": "ascii-100000",
+      "options": {},
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 100002,
+      "calls_per_sample": 47,
+      "seconds_per_call": [
+        0.0003408831063833086,
+        0.00032530004255796544,
+        0.00032905251063834355
+      ],
+      "median_seconds": 0.00032905251063834355,
+      "peak_traced_bytes": 201701
+    },
+    {
+      "case": "unicode-100000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 133335,
+      "calls_per_sample": 4,
+      "seconds_per_call": [
+        0.006882459999928869,
+        0.007751086749976821,
+        0.006813267999973505
+      ],
+      "median_seconds": 0.006882459999928869,
+      "peak_traced_bytes": 3364176
+    },
+    {
+      "case": "unicode-100000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 133335,
+      "calls_per_sample": 102,
+      "seconds_per_call": [
+        0.0003178843725498725,
+        0.00033404372548633834,
+        0.0003234738725469095
+      ],
+      "median_seconds": 0.0003234738725469095,
+      "peak_traced_bytes": 533976
+    },
+    {
+      "case": "unicode-100000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 133335,
+      "calls_per_sample": 94,
+      "seconds_per_call": [
+        0.0003315865319177163,
+        0.0003102669680832518,
+        0.0003064921170189723
+      ],
+      "median_seconds": 0.0003102669680832518,
+      "peak_traced_bytes": 536732
+    },
+    {
+      "case": "unicode-100000-ascii-0",
+      "options": {
+        "ensure_ascii": false
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 133335,
+      "calls_per_sample": 4,
+      "seconds_per_call": [
+        0.007314507500041145,
+        0.008561277500007236,
+        0.0076234415000726585
+      ],
+      "median_seconds": 0.0076234415000726585,
+      "peak_traced_bytes": 3364088
+    },
+    {
+      "case": "unicode-100000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 666668,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.04304826699990372,
+        0.049715335000200866,
+        0.04367292799997813
+      ],
+      "median_seconds": 0.04367292799997813,
+      "peak_traced_bytes": 4802630
+    },
+    {
+      "case": "unicode-100000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 666668,
+      "calls_per_sample": 52,
+      "seconds_per_call": [
+        0.0008363359999940748,
+        0.0006719263076932363,
+        0.0006147747884597266
+      ],
+      "median_seconds": 0.0006719263076932363,
+      "peak_traced_bytes": 667285
+    },
+    {
+      "case": "unicode-100000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 666668,
+      "calls_per_sample": 57,
+      "seconds_per_call": [
+        0.0008539163859655163,
+        0.0005914524210566652,
+        0.0006297208070192714
+      ],
+      "median_seconds": 0.0006297208070192714,
+      "peak_traced_bytes": 670041
+    },
+    {
+      "case": "unicode-100000-ascii-1",
+      "options": {
+        "ensure_ascii": true
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 666668,
+      "calls_per_sample": 1,
+      "seconds_per_call": [
+        0.049353509999946255,
+        0.05387588599978699,
+        0.04931884799998443
+      ],
+      "median_seconds": 0.049353509999946255,
+      "peak_traced_bytes": 4802542
+    },
+    {
+      "case": "pretty",
+      "options": {
+        "indent": 2
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dumps",
+      "characters": 35502,
+      "calls_per_sample": 5,
+      "seconds_per_call": [
+        0.005472801799987792,
+        0.00579608919997554,
+        0.0050318193999373765
+      ],
+      "median_seconds": 0.005472801799987792,
+      "peak_traced_bytes": 440725
+    },
+    {
+      "case": "pretty",
+      "options": {
+        "indent": 2
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dumps",
+      "characters": 35502,
+      "calls_per_sample": 85,
+      "seconds_per_call": [
+        0.00032739965882308964,
+        0.00023197879999690271,
+        0.000232367247061869
+      ],
+      "median_seconds": 0.000232367247061869,
+      "peak_traced_bytes": 44880
+    },
+    {
+      "case": "pretty",
+      "options": {
+        "indent": 2
+      },
+      "allow_duplicate_keys": null,
+      "engine": "json",
+      "mode": "dump",
+      "characters": 35502,
+      "calls_per_sample": 18,
+      "seconds_per_call": [
+        0.0018353366111164683,
+        0.002511461055544512,
+        0.0017307728889035287
+      ],
+      "median_seconds": 0.0018353366111164683,
+      "peak_traced_bytes": 5597
+    },
+    {
+      "case": "pretty",
+      "options": {
+        "indent": 2
+      },
+      "allow_duplicate_keys": false,
+      "engine": "jsongreipr",
+      "mode": "dump",
+      "characters": 35502,
+      "calls_per_sample": 5,
+      "seconds_per_call": [
+        0.005533543399997143,
+        0.005461144400032936,
+        0.005860141800076235
+      ],
+      "median_seconds": 0.005533543399997143,
+      "peak_traced_bytes": 6303
+    }
+  ]
+}

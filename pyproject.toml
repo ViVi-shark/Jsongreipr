@@ -1,0 +1,103 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jsongreipr"
+version = "0.1.0rc1"
+description = "Python 標準の json に準じたインタフェースを持つ純 Python 製の JSON シリアライザ"
+readme = "docs/pypi-readme.md"
+requires-python = ">=3.11"
+license = "ISC"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["json", "serialization"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/ViVi-shark/Jsongreipr"
+Issues = "https://github.com/ViVi-shark/Jsongreipr/issues"
+Changelog = "https://github.com/ViVi-shark/Jsongreipr/releases"
+
+[dependency-groups]
+dev = [
+    "coverage[toml]>=7.6,<8",
+    "hypothesis>=6.120,<7",
+    "mypy>=1.15,<3",
+    "pytest>=8.3,<10",
+    "ruff>=0.11,<1",
+]
+
+release = [
+    "twine>=6,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["src/jsongreipr"]
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+only-include = [
+    "src/jsongreipr",
+    "tests",
+    "scripts",
+    "docs",
+    "benchmarks",
+    "README.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "pyproject.toml",
+    "uv.lock",
+]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib", "-ra"]
+testpaths = ["tests"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["jsongreipr"]
+relative_files = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+precision = 1
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+src = ["src"]
+extend-exclude = [".work"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+explicit_package_bases = true
+mypy_path = ["$MYPY_CONFIG_FILE_DIR/src"]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "scripts", "benchmarks"]
+show_error_codes = true
+warn_unreachable = true
+
+[tool.ruff.format]
+exclude = ["*.md"]

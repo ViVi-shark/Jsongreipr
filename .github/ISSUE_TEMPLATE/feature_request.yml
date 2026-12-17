@@ -1,0 +1,16 @@
+name: 機能提案
+description: 機能追加や改善を提案する
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解決したい課題
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案する動作
+      description: 標準 json との互換性への影響があれば記載してください。
+    validations:
+      required: true
