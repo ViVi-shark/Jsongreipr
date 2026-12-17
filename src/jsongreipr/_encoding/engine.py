@@ -37,8 +37,12 @@ class Session:
                     yield quote(o, ensure_ascii=self._options.ensure_ascii)
                 elif (token := literal_token(o, allow_nan=self._options.allow_nan)) is not None:
                     yield token
+                elif isinstance(o, (list, tuple)):
+                    stack.append(self._iter_array(o, depth))
+                elif _is_object(o):
+                    stack.append(self._iter_object(o, depth))
                 else:
-                    stack.append(self._iter_nested(o, depth))
+                    stack.append(self._iter_fallback(o, depth))
 
                 # Resume the nearest parent with remaining work.
                 while stack:
@@ -58,41 +62,71 @@ class Session:
             while stack:
                 stack.pop().close()
 
-    def _iter_nested(self, o: object, depth: int) -> _Steps:
+    def _iter_fallback(self, o: object, depth: int) -> _Steps:
         with self._path.track(o):
-            if isinstance(o, (list, tuple)):
-                yield from self._iter_array(o, depth)
-            elif _is_object(o):
-                yield from self._iter_object(o, depth)
-            else:
-                # A replacement occupies the same nesting level as the original.
-                yield self._fallback(o), depth
+            # A replacement occupies the same nesting level as the original.
+            yield self._fallback(o), depth
 
     def _iter_array(self, seq: list[object] | tuple[object, ...], depth: int) -> _Steps:
-        layout = self._options.layout
-        yield "["
-        first = True
-        for item in seq:
-            if prefix := layout.before_item(first, depth):
-                yield prefix
-            first = False
-            yield item, depth + 1
-        if suffix := layout.before_close(first, depth):
-            yield suffix
-        yield "]"
+        options = self._options
+        layout = options.layout
+        ensure_ascii, allow_nan = options.ensure_ascii, options.allow_nan
+        with self._path.track(seq):
+            yield "["
+            first = True
+            separator = layout.item_separator if layout.indent_unit is None else None
+            for item in seq:
+                if first:
+                    first = False
+                    if prefix := layout.before_item(True, depth):
+                        yield prefix
+                    del prefix
+                else:
+                    if separator is None:
+                        separator = layout.before_item(False, depth)
+                    yield separator
+                # Scalar children require neither a child frame nor a depth tuple.
+                if type(item) is int:
+                    yield str(item)
+                elif isinstance(item, str):
+                    yield quote(item, ensure_ascii=ensure_ascii)
+                elif (token := literal_token(item, allow_nan=allow_nan)) is not None:
+                    yield token
+                else:
+                    yield item, depth + 1
+            if suffix := layout.before_close(first, depth):
+                yield suffix
+            yield "]"
 
     def _iter_object(self, mapping: Mapping[object, object], depth: int) -> _Steps:
-        layout = self._options.layout
-        yield "{"
-        first = True
-        with closing(iter_members(mapping, self._options)) as members:
-            for name, value in members:
-                if prefix := layout.before_item(first, depth):
-                    yield prefix
-                first = False
-                yield quote(name, ensure_ascii=self._options.ensure_ascii)
-                yield layout.key_separator
-                yield value, depth + 1
-        if suffix := layout.before_close(first, depth):
-            yield suffix
-        yield "}"
+        options = self._options
+        layout = options.layout
+        ensure_ascii, allow_nan = options.ensure_ascii, options.allow_nan
+        with self._path.track(mapping):
+            yield "{"
+            first = True
+            separator = layout.item_separator if layout.indent_unit is None else None
+            with closing(iter_members(mapping, options)) as members:
+                for name, value in members:
+                    if first:
+                        first = False
+                        if prefix := layout.before_item(True, depth):
+                            yield prefix
+                        del prefix
+                    else:
+                        if separator is None:
+                            separator = layout.before_item(False, depth)
+                        yield separator
+                    yield quote(name, ensure_ascii=ensure_ascii)
+                    yield layout.key_separator
+                    if type(value) is int:
+                        yield str(value)
+                    elif isinstance(value, str):
+                        yield quote(value, ensure_ascii=ensure_ascii)
+                    elif (token := literal_token(value, allow_nan=allow_nan)) is not None:
+                        yield token
+                    else:
+                        yield value, depth + 1
+            if suffix := layout.before_close(first, depth):
+                yield suffix
+            yield "}"
