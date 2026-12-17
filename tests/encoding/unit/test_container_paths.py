@@ -10,7 +10,7 @@ from jsongreipr._encoding.members import name_token
 
 
 def test_flat_and_mixed_containers() -> None:
-    values = [None, True, False, 1, -42, 1.25, "ascii", "雪", [], {"x": 1}]
+    values: list[object] = [None, True, False, 1, -42, 1.25, "ascii", "雪", [], {"x": 1}]
     documents: list[object] = [
         list(range(10_000)),
         tuple(range(10_000)),
