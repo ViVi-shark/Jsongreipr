@@ -130,7 +130,7 @@ class JSONEncoder:
 | --- | --- | --- |
 | `skipkeys` | `False` | 未対応の型のキーに対し `TypeError`。`True` ならその項目全体を飛ばす。重複や非有限数の検査には影響しない。 |
 | `ensure_ascii` | `True` | U+007F 以上をエスケープする。`False` でも引用符、逆斜線、制御文字、サロゲート符号位置をエスケープする。 |
-| `check_circular` | `True` | 現在の変換経路で再び同じ対象を処理しようとしたら `ValueError`。`False` で検査を省略する場合、循環入力の処理完了は保証しない。 |
+| `check_circular` | `True` | 現在の変換経路で再び同じ対象を処理しようとしたら `ValueError`。`False` で検査を省略すると、循環入力の走査が停止せず、メモリを消費し続けることがある。 |
 | `allow_nan` | `False` | `True` なら `NaN`、`Infinity`、`-Infinity` を許す。これらを数値として含む出力は標準 JSON の範囲外となる。 |
 | `allow_duplicate_keys` | `False` | `True` なら同名の項目を順にすべて残す。Jsongreipr 独自の引数。 |
 | `sort_keys` | `False` | 既定では入力順。`True` なら各辞書の元のキーを昇順に並べてから、未対応キーの除外と文字列化を行う。 |
@@ -237,11 +237,13 @@ assert jsongreipr.dumps(object(), default=lambda o: "null") == '"null"'
 | --- | --- |
 | 未対応の型、比較不能なキー、シグネチャに合わない引数、書式引数の型違い | `TypeError` |
 | 非有限数の拒否、名前の重複、検出した循環参照、書式の長さや文字の違反 | `ValueError` |
-| 実行環境の再帰上限または整数の10進変換制限に到達 | それぞれ `RecursionError` または `ValueError` |
+| 利用者の変換処理などが再帰上限に到達、または整数の10進変換制限に到達 | それぞれ `RecursionError` または `ValueError` |
 | 出力先に `write` がない、または `io.BytesIO` に書こうとした | それぞれ `AttributeError` または `TypeError` |
 | 利用者の変換関数、比較、書き込みが例外を送出 | 処理を停止して元の例外を伝える。反復終了のための `StopIteration` については下記参照 |
 
 `iterencode()` では反復の途中でエラーが起きることがある。重複した項目の名前は出力せず、その値にも `default` を呼ばない。エラー後に同じエンコーダで新しい変換を開始できる。
+
+配列とオブジェクトの走査に明示的なスタックを使うため、入れ子の深さは Python の再帰上限に制約されない。走査に必要なメモリは同時に開いているコンテナの数に応じて増える。
 
 変換関数が未対応を表すときは `TypeError` を使用する。ジェネレータの内部に `StopIteration` が漏れた場合は、[Python の例外規則](https://docs.python.org/3.11/library/exceptions.html#StopIteration) により元の例外を原因に持つ `RuntimeError` となる。
 

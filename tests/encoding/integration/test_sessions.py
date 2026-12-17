@@ -115,19 +115,46 @@ def test_t30_enums_and_builtin_mappings() -> None:
         assert js.dumps(builtins.frozendict(a=1)) == '{"a": 1}'
 
 
-def test_t31_runtime_limits() -> None:
+@pytest.mark.parametrize("check_circular", [True, False])
+def test_t31_deep_nesting(check_circular: bool) -> None:
     limit = sys.getrecursionlimit()
     value: object = 0
-    depth = min(limit, 5000)
-    for _ in range(depth):
-        value = [value]
-    try:
-        text = js.dumps(value)
-    except RecursionError:
-        pass
-    else:
-        assert text == "[" * depth + "0" + "]" * depth
+    layers = limit // 3 + 1
+    for _ in range(layers):
+        value = [{"x": (value,)}]
+    expected = '[{"x": [' * layers + "0" + "]}]" * layers
+
+    encoder = js.JSONEncoder(check_circular=check_circular)
+    assert encoder.encode(value) == expected
+    assert "".join(encoder.iterencode(value)) == expected
+    assert js.dumps(value, check_circular=check_circular) == expected
+    output = StringIO()
+    js.dump(value, output, check_circular=check_circular)
+    assert output.getvalue() == expected
     assert sys.getrecursionlimit() == limit
+
+
+def test_deep_default_chain_and_cycle() -> None:
+    class Wrapped:
+        def __init__(self, value: object) -> None:
+            self.value = value
+
+    def unwrap(value: object) -> object:
+        assert isinstance(value, Wrapped)
+        return value.value
+
+    leaf = Wrapped(0)
+    value = leaf
+    for _ in range(sys.getrecursionlimit()):
+        value = Wrapped(value)
+    encoder = js.JSONEncoder(default=unwrap, indent=2)
+    assert encoder.encode([value, value]) == "[\n  0,\n  0\n]"
+    leaf.value = value
+    with pytest.raises(ValueError, match="Circular"):
+        encoder.encode(value)
+
+
+def test_t31_integer_conversion_limit() -> None:
     digits = sys.get_int_max_str_digits()
     if 0 < digits <= 100_000:
         with pytest.raises(ValueError):
