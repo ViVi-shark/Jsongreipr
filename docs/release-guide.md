@@ -37,7 +37,11 @@ GitHub 用の README はリポジトリの相対リンクを使用する。PyPI 
 
 ## 3. GitHub の設定
 
-通常の CI では Linux の CPython 3.11〜3.15、Windows・macOS の CPython 3.11 と 3.15 を対象とする。静的解析とビルドは Ubuntu に集約し、通常 CI とリリース用 CI は共通の `verify.yml` を参照する。macOS は1台のランナーで2つの Python バージョンを別々の仮想環境で検証する。タグ作成だけでは通常 CI は起動しない。以下を管理画面で設定する。
+通常の CI では Linux の CPython 3.11〜3.15、Windows・macOS の CPython 3.11 と 3.15 を対象とする。静的解析とビルドは Ubuntu に集約し、通常 CI とリリース用 CI は共通の `verify.yml` を参照する。macOS は1台のランナーで2つの Python バージョンを別々の仮想環境で検証する。タグ作成だけでは通常 CI は起動しない。
+
+ARM64 ランナーの割り当て不足への一時的な対策として、macOS の既定ランナーは `macos-15-intel` とする。通常 CI・リリース用 CI とも手動実行時に `macos_arm64` を有効にすれば `macos-latest`（Apple Silicon）で検証できる。いずれの場合も macOS の2つの Python バージョンを含む全検証の合格を必須とする。Intel での合格を Apple Silicon での合格とはみなさず、供給状況が改善した時点で既定値を見直す。
+
+以下を管理画面で設定する。
 
 1. 既定ブランチの保護ルールまたはルールセットを設け、必要な CI の通過、レビュー、強制プッシュの禁止を設定する。
 2. 公開タグ `v*` の作成・更新・削除権限を管理者・リリース担当者に限定する。
@@ -165,4 +169,5 @@ python -c "import jsongreipr; print(jsongreipr.dumps([1, True, None]))"
 - [PyPI: Trusted Publisher による公開](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
 - [GitHub: Environments の保護ルール](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
 - [GitHub: Actions の安全な利用](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub: ホスト型ランナーの種類](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 - [PyPA: PyPI Publish Action v1.14.3](https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3)

@@ -5,6 +5,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos_arm64:
+        description: Use Apple Silicon instead of the temporary Intel macOS runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,3 +58,5 @@ jobs:
   verify:
     needs: build
     uses: ./.github/workflows/verify.yml
+    with:
+      macos_arm64: ${{ inputs.macos_arm64 == true }}

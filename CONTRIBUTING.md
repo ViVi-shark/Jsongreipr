@@ -78,6 +78,8 @@ uv run --locked python scripts/check_dist.py
 
 静的解析・配布物のビルドは Ubuntu で一度だけ実行し、共通ワークフロー `verify.yml` で同じ wheel・sdist の検証とテスト・カバレッジ計測を各環境で行います。macOS は1台のランナーで Python 3.11・3.15 を別々の仮想環境で順に検証します。タグの作成だけでは通常 CI を開始せず、リリース用ワークフローで改めて検証します。
 
+macOS ARM64 ランナーの割り当て不足が続いている間は、通常 CI とリリース用 CI の既定のランナーを `macos-15-intel` とします。GitHub Actions の手動実行で `macos_arm64` を有効にすると、代わりに `macos-latest`（Apple Silicon）を使用して同じ検証を行います。通常の実行は Intel での検証であり、Apple Silicon での合格を意味しません。ランナーの供給状況が改善した時点で既定値を見直します。macOS のテストを省略したり、失敗を成功扱いしたりしません。
+
 - 文書は日本語、ソースのコメントと docstring は英語にします。
 - 公開名は `dump`、`dumps`、`JSONEncoder` です。公開 API を変更する場合は [公開 API 仕様書](docs/jsongreipr-api.md) とテストも更新します。
 - `allow_nan` と `allow_duplicate_keys` の既定値はともに `False` です。

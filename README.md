@@ -20,7 +20,7 @@ cd Jsongreipr
 python -m pip install .
 ```
 
-CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 で検証を行います。
+CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 で検証を行います。macOS の自動検証には一時的に Intel ランナーを使用し、Apple Silicon での検証はワークフローの手動実行時に選択できます。
 
 ## 基本的な使い方
 

@@ -38,7 +38,7 @@ assert output.getvalue() == jsongreipr.JSONEncoder(indent=2).encode(data)
 - `default` や `cls` により独自型の変換を拡張できます。
 - 型情報を同梱します。
 
-CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 で検証します。標準の `json` と比較して処理速度は遅くなる場合があります。また、設定や書式、サロゲートの扱いには意図的な差があります。デシリアライズ機能は提供していません。
+CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 で検証します。macOS の自動検証には一時的に Intel ランナーを使用し、Apple Silicon での検証は手動実行時に選択できます。標準の `json` と比較して処理速度は遅くなる場合があります。また、設定や書式、サロゲートの扱いには意図的な差があります。デシリアライズ機能は提供していません。
 
 ## ライセンス
 
