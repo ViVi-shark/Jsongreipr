@@ -2,17 +2,17 @@
 
 Python 標準の `json` に沿った API を持つ、純 Python 製の JSON シリアライザです。Python 3.11 以上を対象に開発しており、実行時の外部依存はありません。
 
-**初回リリース候補版（0.1.0rc3）**では、単一値と入れ子の変換、エスケープ、書式設定、循環参照と重複キーの検出、逐次出力を利用できます。正式公開を準備中です。TestPyPI では `0.1.0rc2` を試験公開しています。0.x 系ではインタフェースの詳細が変更される可能性があります。
+**初回正式版（0.1.0）**では、単一値と入れ子の変換、エスケープ、書式設定、循環参照と重複キーの検出、逐次出力を利用できます。TestPyPI ではリリース候補版 `0.1.0rc3` を試験公開しています。0.x 系ではインタフェースの詳細が変更される可能性があります。
 
 ## インストール
 
-正式公開後は PyPI からインストールできます。純 Python の wheel（`py3-none-any`）とソース配布物（sdist）を提供します。wheel のみを使用する場合は次のように指定します。
+PyPI では純 Python の wheel（`py3-none-any`）とソース配布物（sdist）を提供します。wheel のみを使用する場合は次のように指定します。
 
 ```sh
 python -m pip install --only-binary=:all: jsongreipr
 ```
 
-リリース候補をソースから試す場合は、リポジトリを取得し、Python 3.11 以上の仮想環境でインストールしてください。
+ソースからインストールする場合は、リポジトリを取得し、Python 3.11 以上の仮想環境でインストールしてください。
 
 ```sh
 git clone https://github.com/ViVi-shark/Jsongreipr.git
@@ -20,7 +20,7 @@ cd Jsongreipr
 python -m pip install .
 ```
 
-CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 でリリース候補版の検証を行います。
+CPython 3.11〜3.15 を対象とし、GitHub Actions では Linux の 3.11〜3.15 と Windows・macOS の 3.11、3.15 で検証を行います。
 
 ## 基本的な使い方
 

@@ -74,7 +74,9 @@ uv run --locked python scripts/check_dist.py
 
 ## 4. CI と変更時の注意
 
-プロジェクトの `.github/workflows/ci.yml` では GitHub Actions を設定しています。プッシュ、プルリクエスト、手動実行で Linux の CPython 3.11〜3.15 と Windows・macOS の CPython 3.11・3.15 を検証対象とします。通常の CI の実行権限はリポジトリの読み取りに限定し、公開処理を含めません。
+プロジェクトの `.github/workflows/ci.yml` では GitHub Actions を設定しています。ブランチへのプッシュ、プルリクエスト、手動実行で Linux の CPython 3.11〜3.15 と Windows・macOS の CPython 3.11・3.15 を検証対象とします。通常の CI の実行権限はリポジトリの読み取りに限定し、公開処理を含めません。
+
+静的解析・配布物のビルドは Ubuntu で一度だけ実行し、共通ワークフロー `verify.yml` で同じ wheel・sdist の検証とテスト・カバレッジ計測を各環境で行います。macOS は1台のランナーで Python 3.11・3.15 を別々の仮想環境で順に検証します。タグの作成だけでは通常 CI を開始せず、リリース用ワークフローで改めて検証します。
 
 - 文書は日本語、ソースのコメントと docstring は英語にします。
 - 公開名は `dump`、`dumps`、`JSONEncoder` です。公開 API を変更する場合は [公開 API 仕様書](docs/jsongreipr-api.md) とテストも更新します。
