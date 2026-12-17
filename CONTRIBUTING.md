@@ -59,7 +59,7 @@ uv run --locked coverage report
 ## 3. 配布物を作り、別環境で確認する
 
 ```sh
-uv build --no-sources
+uv build --no-sources --no-create-gitignore
 uv run --locked python scripts/check_dist.py
 ```
 

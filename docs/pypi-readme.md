@@ -8,9 +8,10 @@ Python 標準ライブラリの `json` に準じた API を備える、純 Pytho
 
 ```sh
 python -m pip install jsongreipr
+python -m pip install --only-binary=:all: jsongreipr
 ```
 
-リリース候補版は通常のインストールでは選択されない場合があるため、必要な場合は対象バージョンを明示してください。
+純 Python の wheel（`py3-none-any`）とソース配布物（sdist）を作成します。上記の2番目のコマンドは wheel のみを使用します。リリース候補版は通常のインストールでは選択されない場合があるため、必要な場合は対象バージョンを明示してください。
 
 ## 使用例
 

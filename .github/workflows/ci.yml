@@ -50,5 +50,7 @@ jobs:
           uv run --locked coverage report
       - name: Verify wheel and source distribution
         run: |
-          uv build --no-sources
+          uv build --no-sources --no-create-gitignore
+          uv run --locked python scripts/release_artifacts.py write
+          uv run --locked python scripts/release_artifacts.py verify
           uv run --locked python scripts/check_dist.py

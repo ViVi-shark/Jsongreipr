@@ -6,6 +6,7 @@ import sys
 import tarfile
 import tomllib
 import zipfile
+from email.parser import BytesParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -39,8 +40,13 @@ def verify_contents(archive: Path, version: str) -> None:
                 if name.startswith(f"{PACKAGE}/") and not name.endswith("/")
             }
             missing: set[str] = set()
-            license_path = f"{PACKAGE}-{version}.dist-info/licenses/LICENSE"
-            contents = wheel.read(license_path)
+            dist_info = f"{PACKAGE}-{version}.dist-info"
+            metadata = BytesParser().parsebytes(wheel.read(f"{dist_info}/WHEEL"))
+            if metadata.get("Root-Is-Purelib") != "true" or metadata.get_all("Tag") != [
+                "py3-none-any"
+            ]:
+                raise ValueError(f"Expected a universal pure Python wheel: {archive.name}")
+            contents = wheel.read(f"{dist_info}/licenses/LICENSE")
     else:
         base = f"{PACKAGE}-{version}/"
         with tarfile.open(archive, "r:gz") as sdist:

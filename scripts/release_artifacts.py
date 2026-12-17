@@ -16,6 +16,13 @@ def checksums(root: Path, directory: Path) -> str:
         f"{name}-{version}.tar.gz",
     }
     entries = {path.name for path in directory.iterdir()}
+    # uv may create this exact housekeeping file in a fresh output directory.
+    # Never accept arbitrary hidden files, directories, or symbolic links.
+    if ".gitignore" in entries:
+        marker = directory / ".gitignore"
+        if marker.is_symlink() or not marker.is_file() or marker.read_bytes() != b"*":
+            raise ValueError("Unexpected dist/.gitignore contents or file type")
+        entries.remove(".gitignore")
     if entries != expected:
         raise ValueError(f"Expected only {sorted(expected)}, got {sorted(entries)}")
     lines = []

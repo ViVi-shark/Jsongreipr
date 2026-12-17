@@ -1,6 +1,6 @@
 # リリース手順
 
-初回公開予定のバージョンは `0.1.0`、現在の候補は `0.1.0rc1` とする。以下の手順で検証と公開を行う。
+初回公開予定のバージョンは `0.1.0`、現在の候補は `0.1.0rc2` とする。以下の手順で検証と公開を行う。
 
 ## 1. 公開先を確定する
 
@@ -72,15 +72,15 @@ uv run --locked --group release ruff format --check .
 uv run --locked --group release mypy
 uv run --locked --group release coverage run -m pytest
 uv run --locked --group release coverage report
-uv run --locked --group release python scripts/check_release.py --target verify --tag v0.1.0rc1
-uv build --no-sources
-uv run --locked --group release twine check --strict dist/jsongreipr-0.1.0rc1*
+uv run --locked --group release python scripts/check_release.py --target verify --tag v0.1.0rc2
+uv build --no-sources --no-create-gitignore
+uv run --locked --group release twine check --strict dist/jsongreipr-0.1.0rc2*
 uv run --locked --group release python scripts/check_dist.py
 ```
 
 `scripts/check_release.py` の verify は公開設定の未確定項目を表示するが、配布物の検証を妨げない。公開対象を指定した場合は、正式な著作権表示、実際のリポジトリと URL、正しいタグに不足があれば処理を停止する。本番 PyPI には最終版のバージョンのみを許す。
 
-`scripts/release_artifacts.py` は、対象ディレクトリが現在のバージョンの wheel と sdist の2ファイルだけで構成されていることを検査し、SHA-256 のマニフェストを書き出す。`verify` で同じファイルのハッシュを検証できる。古い配布物は別ディレクトリに退避し、公開対象に混在させない。
+`scripts/release_artifacts.py` は、対象ディレクトリに現在のバージョンの wheel と sdist の2ファイルがあり、他の配布物がないことを検査し、SHA-256 のマニフェストを書き出す。`verify` で同じファイルのハッシュを検証できる。uv が自動生成する内容が `*` の通常ファイル `.gitignore` だけは管理用ファイルとして除外する。CI では `--no-create-gitignore` を指定し、wheel と sdist のみを公開対象として取得する。古い配布物は別ディレクトリに退避し、公開対象に混在させない。
 
 ```sh
 uv run --locked python scripts/release_artifacts.py write
@@ -100,9 +100,9 @@ uv run --locked python scripts/release_artifacts.py verify
 タグは `v` + 配布バージョンとし、既定ブランチの履歴に含まれるコミットを指す。タグ作成前に CI を確認する。例としてリリース候補版を検証する場合は、GitHub CLI を認証済みの環境で以下のように実行できる。
 
 ```sh
-git tag v0.1.0rc1
-git push origin v0.1.0rc1
-gh workflow run release.yml --ref v0.1.0rc1 -f target=verify
+git tag v0.1.0rc2
+git push origin v0.1.0rc2
+gh workflow run release.yml --ref v0.1.0rc2 -f target=verify
 ```
 
 検証では一度作成した配布物を同じワークフロー内の全環境でインストール・検証する。GitHub が提供する成果物のダウンロードとハッシュの照合を行い、公開用ジョブは検証用ジョブがすべて成功した場合に限って実行される。ワークフローに使用する外部アクションは完全なコミット SHA に固定している。
@@ -112,7 +112,7 @@ gh workflow run release.yml --ref v0.1.0rc1 -f target=verify
 候補版を検証し、公開情報・Pending Publisher・環境を確定した後、`target=testpypi` を選ぶ。成功したら別の空の仮想環境に、対象の候補版だけをインストールする。
 
 ```sh
-python -m pip install --index-url https://test.pypi.org/simple/ --no-deps jsongreipr==0.1.0rc1
+python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps jsongreipr==0.1.0rc2
 python -c "import jsongreipr; print(jsongreipr.dumps([1, True, None]))"
 ```
 
@@ -132,7 +132,7 @@ TestPyPI の動作確認に本番インデックスを追加しない。本ラ�
 初回の公開後、PyPI のプロジェクト URL、説明・ライセンス・リリースファイルを確認し、空の仮想環境で以下を実行する。
 
 ```sh
-python -m pip install --no-deps jsongreipr==0.1.0
+python -m pip install --only-binary=:all: --no-deps jsongreipr==0.1.0
 python -c "import jsongreipr; print(jsongreipr.dumps([1, True, None]))"
 ```
 

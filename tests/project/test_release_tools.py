@@ -112,3 +112,34 @@ def test_checksum_manifest_detects_changes_and_extra_artifacts(tmp_path: Path) -
     wheel.write_bytes(b"wheel fixture")
     (folder / "extra.whl").write_bytes(b"extra fixture")
     assert artifact_command(tmp_path, "verify").returncode != 0
+
+
+@pytest.mark.parametrize("marker", [None, b"*", b"unexpected"])
+def test_checksum_manifest_handles_uv_gitignore(tmp_path: Path, marker: bytes | None) -> None:
+    prepare(tmp_path, version="0.1.0")
+    folder = tmp_path / "dist"
+    folder.mkdir()
+    (folder / "jsongreipr-0.1.0-py3-none-any.whl").write_bytes(b"wheel fixture")
+    (folder / "jsongreipr-0.1.0.tar.gz").write_bytes(b"sdist fixture")
+    assert artifact_command(tmp_path, "write").returncode == 0
+    manifest = (tmp_path / "SHA256SUMS").read_bytes()
+    if marker is not None:
+        (folder / ".gitignore").write_bytes(marker)
+    success = marker in (None, b"*")
+    assert (artifact_command(tmp_path, "verify").returncode == 0) == success
+    assert (artifact_command(tmp_path, "write").returncode == 0) == success
+    assert (tmp_path / "SHA256SUMS").read_bytes() == manifest
+
+
+def test_checksum_manifest_rejects_hidden_extras_and_marker_directory(tmp_path: Path) -> None:
+    prepare(tmp_path, version="0.1.0")
+    folder = tmp_path / "dist"
+    folder.mkdir()
+    (folder / "jsongreipr-0.1.0-py3-none-any.whl").write_bytes(b"wheel fixture")
+    (folder / "jsongreipr-0.1.0.tar.gz").write_bytes(b"sdist fixture")
+    (folder / ".gitignore").mkdir()
+    assert artifact_command(tmp_path, "write").returncode != 0
+    (folder / ".gitignore").rmdir()
+    (folder / ".gitignore").write_bytes(b"*")
+    (folder / ".unexpected").write_bytes(b"extra fixture")
+    assert artifact_command(tmp_path, "write").returncode != 0
