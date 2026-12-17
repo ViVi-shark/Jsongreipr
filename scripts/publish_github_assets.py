@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 import tempfile
@@ -11,34 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from scripts.check_release import validate
-from scripts.release_artifacts import checksums
+from scripts.release_artifacts import digest, verified_files
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def gh(*args: str) -> str:
     return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
-
-
-def digest(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def verified_files(root: Path, artifact: Path) -> dict[str, Path]:
-    manifest = artifact / "SHA256SUMS"
-    directory = artifact / "dist"
-    expected = checksums(root, directory)
-    if manifest.is_symlink() or not manifest.is_file():
-        raise ValueError("Expected a regular SHA256SUMS file")
-    if manifest.read_text(encoding="ascii") != expected:
-        raise ValueError("Checksum manifest does not match the archives")
-    files = {
-        line.split("  ", 1)[1]: directory / line.split("  ", 1)[1]
-        for line in expected.splitlines()
-    }
-    files[manifest.name] = manifest
-    return files
 
 
 class GitHubRelease:

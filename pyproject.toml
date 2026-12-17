@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "jsongreipr"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "Python 標準の json に準じたインタフェースを持つ純 Python 製の JSON シリアライザ"
 readme = "docs/pypi-readme.md"
 requires-python = ">=3.11"

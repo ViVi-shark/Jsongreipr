@@ -1,6 +1,6 @@
 # リリース手順
 
-初回公開予定のバージョンは `0.1.0`、現在の公開済み候補は `0.1.0rc2` とする。以下の手順で検証と公開を行う。
+初回公開予定のバージョンは `0.1.0`、公開済み候補は `0.1.0rc2`、次の候補は `0.1.0rc3` とする。以下の手順で検証と公開を行う。
 
 ## 1. 公開先を確定する
 
@@ -72,9 +72,9 @@ uv run --locked --group release ruff format --check .
 uv run --locked --group release mypy
 uv run --locked --group release coverage run -m pytest
 uv run --locked --group release coverage report
-uv run --locked --group release python scripts/check_release.py --target verify --tag v0.1.0rc2
+uv run --locked --group release python scripts/check_release.py --target verify --tag v0.1.0rc3
 uv build --no-sources --no-create-gitignore
-uv run --locked --group release twine check --strict dist/jsongreipr-0.1.0rc2*
+uv run --locked --group release twine check --strict dist/jsongreipr-0.1.0rc3*
 uv run --locked --group release python scripts/check_dist.py
 ```
 
@@ -101,9 +101,9 @@ uv run --locked python scripts/release_artifacts.py verify
 タグは `v` + 配布バージョンとし、既定ブランチの履歴に含まれるコミットを指す。タグ作成前に CI を確認する。例としてリリース候補版を検証する場合は、GitHub CLI を認証済みの環境で以下のように実行できる。
 
 ```sh
-git tag v0.1.0rc2
-git push origin v0.1.0rc2
-gh workflow run release.yml --ref v0.1.0rc2 -f target=verify
+git tag v0.1.0rc3
+git push origin v0.1.0rc3
+gh workflow run release.yml --ref v0.1.0rc3 -f target=verify
 ```
 
 検証では一度作成した配布物を同じワークフロー内の全環境でインストール・検証する。GitHub が提供する成果物のダウンロードとハッシュの照合を行い、公開用ジョブは検証用ジョブがすべて成功した場合に限って実行される。ワークフローに使用する外部アクションは完全なコミット SHA に固定している。
@@ -124,10 +124,10 @@ gh workflow run release.yml --ref "$RELEASE_TAG" -f target=github
 
 ### TestPyPI での試行
 
-候補版を検証し、公開情報・Pending Publisher・環境を確定した後、`target=testpypi` を選ぶ。成功したら別の空の仮想環境に、対象の候補版だけをインストールする。
+候補版を検証し、公開情報・Pending Publisher・環境を確定した後、`target=testpypi` を選ぶ。公開後は `verify-published` ジョブが、公開先だけを使用して新しい仮想環境に wheel をインストールする。`--require-hashes` によりビルド時の SHA-256 と一致するファイルのみを許可し、動作を検証する。必要に応じて別の空の仮想環境でも確認する。
 
 ```sh
-python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps jsongreipr==0.1.0rc2
+python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps jsongreipr==0.1.0rc3
 python -c "import jsongreipr; print(jsongreipr.dumps([1, True, None]))"
 ```
 
@@ -145,7 +145,7 @@ TestPyPI の動作確認に本番インデックスを追加しない。本ラ�
 - 必要に応じて最終版も TestPyPI で試行する。各手動実行は再ビルドするため、別実行の成果物についてバイト単位の一致を前提にしない。GitHub の既存アセットと一致しない場合には本番公開が停止する。
 - 本番用に同じタグを指定して `target=pypi` を手動で開始し、再検証結果、成果物、対象タグを確認してから環境の承認を行う。
 
-初回の公開後、PyPI のプロジェクト URL、説明・ライセンス・リリースファイルを確認し、空の仮想環境で以下を実行する。
+初回の公開後、`verify-published` ジョブの成功、PyPI のプロジェクト URL、説明・ライセンス・リリースファイルを確認する。必要に応じて空の仮想環境で以下を実行する。
 
 ```sh
 python -m pip install --only-binary=:all: --no-deps jsongreipr==0.1.0

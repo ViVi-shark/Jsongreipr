@@ -170,3 +170,28 @@ jobs:
         with:
           packages-dir: release-artifact/dist/
           skip-existing: false
+
+  verify-published:
+    if: >-
+      always() &&
+      ((inputs.target == 'testpypi' && needs.publish-test.result == 'success') ||
+       (inputs.target == 'pypi' && needs.publish-production.result == 'success'))
+    needs: [publish-test, publish-production]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release-artifacts
+          path: release-artifact
+      - name: Verify installation from the selected public index
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          python3 -m scripts.check_published --artifact release-artifact \
+            --tag "$GITHUB_REF_NAME" --repository "$GITHUB_REPOSITORY" --target "$TARGET"

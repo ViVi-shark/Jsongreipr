@@ -30,10 +30,29 @@ def checksums(root: Path, directory: Path) -> str:
         archive = directory / filename
         if not archive.is_file() or archive.is_symlink():
             raise ValueError(f"Not a regular archive: {filename}")
-        with archive.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        lines.append(f"{digest}  {filename}\n")
+        lines.append(f"{digest(archive)}  {filename}\n")
     return "".join(lines)
+
+
+def digest(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verified_files(root: Path, artifact: Path) -> dict[str, Path]:
+    manifest = artifact / "SHA256SUMS"
+    directory = artifact / "dist"
+    expected = checksums(root, directory)
+    if manifest.is_symlink() or not manifest.is_file():
+        raise ValueError("Expected a regular SHA256SUMS file")
+    if manifest.read_text(encoding="ascii") != expected:
+        raise ValueError("Checksum manifest does not match the archives")
+    files = {
+        line.split("  ", 1)[1]: directory / line.split("  ", 1)[1]
+        for line in expected.splitlines()
+    }
+    files[manifest.name] = manifest
+    return files
 
 
 def main() -> None:

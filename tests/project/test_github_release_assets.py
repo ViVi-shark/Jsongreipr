@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from scripts import publish_github_assets as publisher
-from scripts.release_artifacts import checksums
+from scripts.release_artifacts import checksums, verified_files
 
 _TAG = "v0.1.0rc2"
 _REPOSITORY = "example/jsongreipr"
@@ -24,7 +24,7 @@ def files(tmp_path: Path) -> dict[str, Path]:
     (dist / "jsongreipr-0.1.0rc2-py3-none-any.whl").write_bytes(b"wheel")
     (dist / "jsongreipr-0.1.0rc2.tar.gz").write_bytes(b"sdist")
     (artifact / "SHA256SUMS").write_text(checksums(root, dist), encoding="ascii")
-    return publisher.verified_files(root, artifact)
+    return verified_files(root, artifact)
 
 
 class FakeGitHub:
@@ -119,4 +119,4 @@ def test_detect_corruption_after_upload(
 def test_manifest_rejected_before_upload(files: dict[str, Path], tmp_path: Path) -> None:
     files["SHA256SUMS"].write_bytes(b"bad manifest")
     with pytest.raises(ValueError, match="Checksum manifest does not match"):
-        publisher.verified_files(tmp_path / "project", tmp_path / "artifact")
+        verified_files(tmp_path / "project", tmp_path / "artifact")
