@@ -216,10 +216,14 @@ def test_callback_cycles_across_custom_objects(entry: str, container: bool) -> N
 
 
 def test_disabled_circular_check_is_preserved_for_custom_replacements() -> None:
-    marker = Box(None)
-    marker.value = marker
-    with pytest.raises(RecursionError):
-        BoxEncoder(check_circular=False).encode(marker)
+    marker = object()
+    replacements = iter([marker, 1])
+
+    def replace(value: object) -> object:
+        assert value is marker
+        return next(replacements)
+
+    assert js.dumps(marker, check_circular=False, default=replace) == "1"
 
 
 def test_reentrant_default_uses_an_independent_session() -> None:

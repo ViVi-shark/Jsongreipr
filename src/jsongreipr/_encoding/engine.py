@@ -12,6 +12,7 @@ from .state import ActivePath
 from .strings import quote
 
 _Chunks = Generator[str, None, None]
+_Steps = Generator[str | tuple[object, int], None, None]
 _OBJECT_TYPES = (dict, getattr(builtins, "frozendict", dict))
 
 
@@ -28,14 +29,36 @@ class Session:
         self._path = ActivePath(options.check_circular)
 
     def iter_value(self, o: object, depth: int) -> _Chunks:
-        if isinstance(o, str):
-            yield quote(o, ensure_ascii=self._options.ensure_ascii)
-            return
-        token = literal_token(o, allow_nan=self._options.allow_nan)
-        if token is not None:
-            yield token
-            return
+        # Each paused generator yields text or a child and its nesting depth.
+        stack: list[_Steps] = []
+        try:
+            while True:
+                if isinstance(o, str):
+                    yield quote(o, ensure_ascii=self._options.ensure_ascii)
+                elif (token := literal_token(o, allow_nan=self._options.allow_nan)) is not None:
+                    yield token
+                else:
+                    stack.append(self._iter_nested(o, depth))
 
+                # Resume the nearest parent with remaining work.
+                while stack:
+                    for step in stack[-1]:
+                        if isinstance(step, str):
+                            yield step
+                        else:
+                            o, depth = step
+                            break
+                    else:
+                        stack.pop()
+                        continue
+                    break
+                else:
+                    return
+        finally:
+            while stack:
+                stack.pop().close()
+
+    def _iter_nested(self, o: object, depth: int) -> _Steps:
         with self._path.track(o):
             if isinstance(o, (list, tuple)):
                 yield from self._iter_array(o, depth)
@@ -43,9 +66,9 @@ class Session:
                 yield from self._iter_object(o, depth)
             else:
                 # A replacement occupies the same nesting level as the original.
-                yield from self.iter_value(self._fallback(o), depth)
+                yield self._fallback(o), depth
 
-    def _iter_array(self, seq: list[object] | tuple[object, ...], depth: int) -> _Chunks:
+    def _iter_array(self, seq: list[object] | tuple[object, ...], depth: int) -> _Steps:
         layout = self._options.layout
         yield "["
         first = True
@@ -53,12 +76,12 @@ class Session:
             if prefix := layout.before_item(first, depth):
                 yield prefix
             first = False
-            yield from self.iter_value(item, depth + 1)
+            yield item, depth + 1
         if suffix := layout.before_close(first, depth):
             yield suffix
         yield "]"
 
-    def _iter_object(self, mapping: Mapping[object, object], depth: int) -> _Chunks:
+    def _iter_object(self, mapping: Mapping[object, object], depth: int) -> _Steps:
         layout = self._options.layout
         yield "{"
         first = True
@@ -69,7 +92,7 @@ class Session:
                 first = False
                 yield quote(name, ensure_ascii=self._options.ensure_ascii)
                 yield layout.key_separator
-                yield from self.iter_value(value, depth + 1)
+                yield value, depth + 1
         if suffix := layout.before_close(first, depth):
             yield suffix
         yield "}"
