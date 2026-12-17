@@ -79,7 +79,7 @@ def _escape_unicode(text: str) -> str:
     if not matches:
         return text
     if len(matches) < 8:
-        parts = []
+        parts: list[str] = []
         start = 0
         for match in matches:
             parts.extend((text[start : match.start()], _escape(match)))
