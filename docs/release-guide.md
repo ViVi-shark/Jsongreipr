@@ -1,6 +1,6 @@
 # リリース手順
 
-初回正式版のバージョンは `0.1.0` とする。候補版 `0.1.0rc3` は GitHub と TestPyPI に公開し、公開元からのインストール検証を完了した。以下の手順で検証と公開を行う。
+初回正式版 `0.1.0` は GitHub と PyPI に公開し、公開元からのインストール検証を完了した。候補版 `0.1.0rc3` は GitHub と TestPyPI に公開済みである。以下の手順で新しいバージョンの検証と公開を行う。コマンド例の `0.1.1` は対象のバージョンに置き換える。
 
 ## 1. 公開先を確定する
 
@@ -76,9 +76,9 @@ uv run --locked --group release ruff format --check .
 uv run --locked --group release mypy
 uv run --locked --group release coverage run -m pytest
 uv run --locked --group release coverage report
-uv run --locked --group release python scripts/check_release.py --target pypi --tag v0.1.0 --repository ViVi-shark/Jsongreipr
+uv run --locked --group release python scripts/check_release.py --target pypi --tag v0.1.1 --repository ViVi-shark/Jsongreipr
 uv build --no-sources --no-create-gitignore
-uv run --locked --group release twine check --strict dist/jsongreipr-0.1.0*
+uv run --locked --group release twine check --strict dist/jsongreipr-0.1.1*
 uv run --locked --group release python scripts/check_dist.py
 ```
 
@@ -105,9 +105,9 @@ uv run --locked python scripts/release_artifacts.py verify
 タグは `v` + 配布バージョンとし、既定ブランチの履歴に含まれるコミットを指す。タグ作成前に CI を確認する。例として正式版を検証する場合は、GitHub CLI を認証済みの環境で以下のように実行できる。
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
-gh workflow run release.yml --ref v0.1.0 -f target=verify
+git tag v0.1.1
+git push origin v0.1.1
+gh workflow run release.yml --ref v0.1.1 -f target=verify
 ```
 
 検証では一度作成した配布物を同じワークフロー内の全環境でインストール・検証する。GitHub が提供する成果物のダウンロードとハッシュの照合を行い、公開用ジョブは検証用ジョブがすべて成功した場合に限って実行される。ワークフローに使用する外部アクションは完全なコミット SHA に固定している。
@@ -139,12 +139,12 @@ TestPyPI の動作確認に本番インデックスを追加しない。本ラ�
 
 ### 本番公開
 
-候補版の検証を終えてから、最終版として次の変更を行う。
+リリースする変更の検証を終えてから、最終版として次の変更を行う。
 
-- `pyproject.toml` のバージョンを `0.1.0` にし、`uv lock` でロックを更新する。
+- `pyproject.toml` のバージョンを対象の最終版（例: `0.1.1`）にし、`uv lock` でロックを更新する。
 - README、PyPI 用説明、変更履歴の公開予定・候補版の表示を最終版向けに更新する。
 - ローカル検査・通常 CI を改めて実行し、実際の公開先と Pending Publisher が一致することを確認する。
-- 既定ブランチの通常 CI が全環境で成功したコミットに `v0.1.0` を付ける。公開を伴わない追加検査が必要な場合は `target=verify` を使用する。
+- 既定ブランチの通常 CI が全環境で成功したコミットに対象のタグ（例: `v0.1.1`）を付ける。公開を伴わない追加検査が必要な場合は `target=verify` を使用する。
 - 同じタグの GitHub Release を公開状態で作成し、最終版の変更履歴を掲載する。
 - 必要に応じて最終版も TestPyPI で試行する。各手動実行は再ビルドするため、別実行の成果物についてバイト単位の一致を前提にしない。GitHub の既存アセットと一致しない場合には本番公開が停止する。
 - 本番用に同じタグを指定して `target=pypi` を手動で開始する。この実行で検証された同一の成果物だけを公開する。環境に承認ルールを設定した場合は、再検証結果、成果物、対象タグを確認してから承認する。
@@ -152,7 +152,7 @@ TestPyPI の動作確認に本番インデックスを追加しない。本ラ�
 初回の公開後、`verify-published` ジョブの成功、PyPI のプロジェクト URL、説明・ライセンス・リリースファイルを確認する。必要に応じて空の仮想環境で以下を実行する。
 
 ```sh
-python -m pip install --only-binary=:all: --no-deps jsongreipr==0.1.0
+python -m pip install --only-binary=:all: --no-deps jsongreipr==0.1.1
 python -c "import jsongreipr; print(jsongreipr.dumps([1, True, None]))"
 ```
 
