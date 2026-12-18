@@ -17,8 +17,10 @@ def key_name(key: object, options: Options) -> str | None:
     return name
 
 
-def name_token(name: str) -> bytes:
-    """Compare UTF-16 code units independently of the output escape policy."""
+def name_token(name: str) -> str | bytes:
+    """Keep ASCII names directly; compare other names by their UTF-16 code units."""
+    if name.isascii():
+        return name
     return name.encode("utf-16-le", errors="surrogatepass")
 
 
@@ -28,10 +30,10 @@ def iter_members(
     """Keep duplicate detection local to this object and preserve member order."""
     items = mapping.items()
     ordered = sorted(items, key=itemgetter(0)) if options.sort_keys else items
-    seen: set[bytes] | None = None if options.allow_duplicate_keys else set()
+    seen: set[str | bytes] | None = None if options.allow_duplicate_keys else set()
     try:
         for key, value in ordered:
-            name = key_name(key, options)
+            name = key if type(key) is str else key_name(key, options)
             if name is None:
                 continue
             if seen is not None:
