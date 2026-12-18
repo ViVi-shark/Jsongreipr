@@ -20,6 +20,17 @@ def _is_object(value: object) -> TypeGuard[Mapping[object, object]]:
     return isinstance(value, _OBJECT_TYPES)
 
 
+def _iter_custom_array(seq: list[object] | tuple[object, ...]) -> Iterator[object]:
+    """Adapt a subclass iterator without calling its __iter__ again."""
+    iterator = iter(seq)
+    while True:
+        try:
+            item = next(iterator)
+        except StopIteration:
+            return
+        yield item
+
+
 @dataclass(slots=True)
 class _ArrayFrame:
     owner: object
@@ -85,7 +96,9 @@ class Session:
                     # Do not invoke a subclass iterator's __iter__ again when
                     # resuming after a child. Built-in iterators need no wrapper.
                     array.items = (
-                        iter(o) if type(o) is list or type(o) is tuple else (item for item in o)
+                        iter(o)
+                        if type(o) is list or type(o) is tuple
+                        else _iter_custom_array(o)
                     )
                     del array
                 elif _is_object(o):
