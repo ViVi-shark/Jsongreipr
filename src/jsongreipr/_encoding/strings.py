@@ -21,8 +21,18 @@ _CONTROL = {chr(point): f"\\u{point:04x}" for point in range(32)}
 _CONTROL.update(_SHORT)
 _TRANSLATE_UNICODE = str.maketrans(_CONTROL)
 _TRANSLATE_ASCII = str.maketrans({**_CONTROL, "\x7f": r"\u007f"})
-_SHORT_UNITS = {f"\\u{ord(char):04x}": replacement for char, replacement in _SHORT.items()}
+_SHORT_UNITS = tuple(
+    (char, f"\\u{ord(char):04x}", replacement) for char, replacement in _SHORT.items()
+)
 _BULK_MIN_LENGTH = 32
+_FRAGMENT_MIN_LENGTH = 1024
+_FRAGMENT_SAMPLE = 256
+_FRAGMENT_RUNS = 16
+_FRAGMENT_BLOCK = 4096
+_FRAGMENT_DISTINCT = 64
+_ASCII_IDENTITY: dict[int, int | str] = {point: point for point in range(128)}
+_ASCII_IDENTITY.update({ord(char): replacement for char, replacement in _CONTROL.items()})
+_ASCII_IDENTITY[127] = r"\u007f"
 
 
 def _escape_char(char: str) -> str:
@@ -66,11 +76,50 @@ def _escape_ascii_runs(text: str) -> str:
         )
         # All temporary escapes are complete code units; shorten the seven
         # special forms without interpreting any of the original text again.
-        for unit, replacement in _SHORT_UNITS.items():
-            escaped = escaped.replace(unit, replacement)
+        for char, unit, replacement in _SHORT_UNITS:
+            if char in run:
+                escaped = escaped.replace(unit, replacement)
         return escaped
 
     return _ESCAPE_ASCII_RUN.sub(escape_run, text)
+
+
+def _fragmented(text: str) -> bool:
+    """Sample the prefix: repeated short escape runs favor translation."""
+    sample = text[:_FRAGMENT_SAMPLE]
+    runs = list(islice(_ESCAPE_ASCII_RUN.finditer(sample), _FRAGMENT_RUNS))
+    return len(runs) == _FRAGMENT_RUNS and len(set(sample)) <= _FRAGMENT_DISTINCT
+
+
+class _TooDiverse(Exception):
+    """Abort a bounded translation when a block has too many code points."""
+
+
+class _AsciiTable(dict[int, int | str]):
+    def __missing__(self, point: int) -> str:
+        if len(self) >= 128 + _FRAGMENT_DISTINCT:
+            raise _TooDiverse
+        replacement = _escape_char(chr(point))
+        self[point] = replacement
+        return replacement
+
+
+def _escape_ascii_fragmented(text: str) -> str:
+    # Classify fixed-size blocks independently so an unusual prefix cannot
+    # force the translation path (or an unbounded table) on diverse text.
+    parts: list[str] = []
+    for start in range(0, len(text), _FRAGMENT_BLOCK):
+        block = text[start : start + _FRAGMENT_BLOCK]
+        if block.isascii():
+            parts.append(block.translate(_TRANSLATE_ASCII))
+        elif _fragmented(block):
+            try:
+                parts.append(block.translate(_AsciiTable(_ASCII_IDENTITY)))
+            except _TooDiverse:
+                parts.append(_escape_ascii_runs(block))
+        else:
+            parts.append(_escape_ascii_runs(block))
+    return "".join(parts)
 
 
 def _escape_unicode(text: str) -> str:
@@ -101,11 +150,16 @@ def quote(text: str, *, ensure_ascii: bool) -> str:
     if type(text) is not str:
         text = str.__str__(text)
     if len(text) < _BULK_MIN_LENGTH:
+        # Most object names and short string values need no escaping.
+        if text.isascii() and text.isprintable() and '"' not in text and "\\" not in text:
+            return f'"{text}"'
         pattern = _ESCAPE_ASCII if ensure_ascii else _ESCAPE_UNICODE
-        return '"' + pattern.sub(_escape, text) + '"'
+        return f'"{pattern.sub(_escape, text)}"'
     if text.isascii():
         table = _TRANSLATE_ASCII if ensure_ascii else _TRANSLATE_UNICODE
-        return '"' + text.translate(table) + '"'
+        return f'"{text.translate(table)}"'
     if ensure_ascii:
-        return '"' + _escape_ascii_runs(text) + '"'
-    return '"' + _escape_unicode(text) + '"'
+        if len(text) >= _FRAGMENT_MIN_LENGTH and _fragmented(text):
+            return f'"{_escape_ascii_fragmented(text)}"'
+        return f'"{_escape_ascii_runs(text)}"'
+    return f'"{_escape_unicode(text)}"'
