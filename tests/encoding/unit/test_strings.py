@@ -95,7 +95,7 @@ def test_short_printable_ascii_and_adaptive_translation() -> None:
             "a雪" * 2047 + "\ud83d\ude00" + "a😀" * 2048,
             "a雪" * 128 + "x" * 8192,
             ("a雪" * 2048 + "😀" * 4096) * 2,
-            "雪😀\n\t\\\"" * 1024,
+            '雪😀\n\t\\"' * 1024,
         )
     )
     for text in cases:
