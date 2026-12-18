@@ -79,3 +79,25 @@ def test_escape_subclass_uses_base_string_contents() -> None:
             expected = _expected(base, ascii_only)
             assert quote(text, ensure_ascii=ascii_only) == expected
             assert js.dumps(text, ensure_ascii=ascii_only) == expected
+
+
+def test_short_printable_ascii_and_adaptive_translation() -> None:
+    cases = [chr(point) for point in range(128)]
+    cases.extend("abc" + chr(point) + "xyz" for point in range(128))
+    for size in (31, 32, 1023, 1024, 1025, 4095, 4096, 4097, 8192):
+        cases.append(("a雪" * (size + 1))[:size])
+        cases.append(("a😀\\\n\ud800" * (size + 1))[:size])
+    # A fragmented prefix must not select an unbounded translation table.
+    diverse = "".join(chr(0x10000 + point) for point in range(3840))
+    cases.extend(
+        (
+            ("a雪" * 128 + diverse) * 3,
+            "a雪" * 2047 + "\ud83d\ude00" + "a😀" * 2048,
+            "a雪" * 128 + "x" * 8192,
+            ("a雪" * 2048 + "😀" * 4096) * 2,
+            "雪😀\n\t\\\"" * 1024,
+        )
+    )
+    for text in cases:
+        for ascii_only in (False, True):
+            assert quote(text, ensure_ascii=ascii_only) == _expected(text, ascii_only)

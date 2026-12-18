@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
+from itertools import islice
 
 from .engine import Session
 from .formatting import make_layout
 from .options import Options
 
 _Default = Callable[[object], object]
+_JOIN_BATCH_SIZE = 1024
 
 
 class JSONEncoder:
@@ -88,7 +90,18 @@ class JSONEncoder:
 
     def encode(self, o: object) -> str:
         """Return the complete JSON document for a value."""
-        return "".join(self.iterencode(o))
+        chunks = self.iterencode(o)
+        # Preserve the original join semantics of custom encoder extensions.
+        if type(self) is not JSONEncoder or "iterencode" in self.__dict__:
+            return "".join(chunks)
+        batch = list(islice(chunks, _JOIN_BATCH_SIZE))
+        if len(batch) < _JOIN_BATCH_SIZE:
+            return "".join(batch)
+        parts = ["".join(batch)]
+        # Retain aggregated text rather than every individual scalar fragment.
+        while batch := list(islice(chunks, _JOIN_BATCH_SIZE)):
+            parts.append("".join(batch))
+        return "".join(parts)
 
     def iterencode(self, o: object) -> Iterator[str]:
         """Yield the JSON text in chunks."""
