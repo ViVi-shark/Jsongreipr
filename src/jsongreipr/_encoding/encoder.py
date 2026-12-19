@@ -3,14 +3,61 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
-from itertools import islice
+from itertools import chain, islice
+from typing import cast
 
 from .engine import Session
-from .formatting import make_layout
+from .formatting import IndentedLine, make_layout
 from .options import Options
 
 _Default = Callable[[object], object]
 _JOIN_BATCH_SIZE = 1024
+_MAX_INLINE_INDENT = 1024
+
+
+def _join_indented(chunks: Iterator[str | IndentedLine], unit: str) -> str:
+    """Keep long runs of indentation out of the intermediate batch strings."""
+    parts: list[str] = []
+    # Let str.join check whole batches in C until the first deferred line.
+    # Only built-in strings and IndentedLine can reach this private path.
+    while group := list(islice(chunks, _JOIN_BATCH_SIZE)):
+        try:
+            parts.append("".join(cast(list[str], group)))
+        except TypeError:
+            break
+    else:
+        return "".join(parts)
+
+    blocks = [unit]
+    batch: list[str] = []
+    remaining = chain(group, chunks)
+    del group
+    for chunk in remaining:
+        if isinstance(chunk, str):
+            batch.append(chunk)
+            if len(batch) == _JOIN_BATCH_SIZE:
+                parts.append("".join(batch))
+                batch.clear()
+            continue
+
+        if batch:
+            parts.append("".join(batch))
+            batch.clear()
+        if chunk.prefix:
+            parts.append(chunk.prefix)
+        parts.append("\n")
+        # Each set bit contributes one shared block of 2**bit indent units.
+        depth = chunk.depth
+        while depth:
+            bit = depth.bit_length() - 1
+            while len(blocks) <= bit:
+                blocks.append(blocks[-1] * 2)
+            parts.append(blocks[bit])
+            depth -= 1 << bit
+
+    if batch:
+        parts.append("".join(batch))
+    return "".join(parts)
 
 
 class JSONEncoder:
@@ -90,10 +137,15 @@ class JSONEncoder:
 
     def encode(self, o: object) -> str:
         """Return the complete JSON document for a value."""
-        chunks = self.iterencode(o)
         # Preserve the original join semantics of custom encoder extensions.
         if type(self) is not JSONEncoder or "iterencode" in self.__dict__:
-            return "".join(chunks)
+            return "".join(self.iterencode(o))
+        unit = self._options.layout.indent_unit
+        if unit:
+            session = Session(self._options, self.default)
+            lines = session.iter_value(o, 0, defer_after=_MAX_INLINE_INDENT // len(unit))
+            return _join_indented(lines, unit)
+        chunks = self.iterencode(o)
         batch = list(islice(chunks, _JOIN_BATCH_SIZE))
         if len(batch) < _JOIN_BATCH_SIZE:
             return "".join(batch)

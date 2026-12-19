@@ -25,7 +25,8 @@
 flowchart TD
     S["dumps"] --> E["JSONEncoder.encode"]
     F["dump"] --> I["JSONEncoder.iterencode"]
-    E --> I
+    E -->|字下げ単位なし・空| I
+    E -->|字下げ単位あり| V
     F --> W["fp.write"]
     I --> V["Session.iter_value"]
     V --> P["単一値の変換"]
@@ -47,7 +48,7 @@ flowchart TD
 | `_encoding/__init__.py` | 非公開の実装パッケージを定義する。再エクスポートや初期化処理を置かない。 | なし |
 | `_encoding/api.py` | `dump`、`dumps`、出力先の型、エンコーダ選択と書き込み | `encoder` |
 | `_encoding/encoder.py` | `JSONEncoder`、設定の組み立て、変換関数の選択、反復の開始 | `engine`、`options`、`formatting` |
-| `_encoding/engine.py` | `Session`、値の振り分け、走査スタック、配列とオブジェクトの走査 | `members`、`options`、`scalars`、`strings`、`state` |
+| `_encoding/engine.py` | `Session`、値の振り分け、走査スタック、配列とオブジェクトの走査 | `formatting`、`members`、`options`、`scalars`、`strings`、`state` |
 | `_encoding/members.py` | 項目順、キーの変換と除外、名前比較、重複判定 | `options`、`scalars` |
 | `_encoding/options.py` | 検証済みの設定を保持する `Options` | `formatting` |
 | `_encoding/formatting.py` | `Layout`、書式の検証と正規化、項目の直前と閉じ括弧の前の空白 | なし |
@@ -102,7 +103,7 @@ flowchart TD
 | --- | --- | --- |
 | `dumps(obj, …)` | `cls` が `None` なら `JSONEncoder` を選び、設定と追加引数で初期化する。`encoder.encode(obj)` を呼ぶ。 | 得た `str` をそのまま返す。 |
 | `dump(obj, fp, …)` | 同じ選択規則で初期化する。`encoder.iterencode(obj)` の断片を受け取るたびに `fp.write(chunk)` を1回呼ぶ。 | 書き込みの戻り値は使わず `None` を返す。 |
-| `JSONEncoder.encode(o)` | 基底クラスでは `self.iterencode(o)` の断片を1024個ずつ連結してから全文を連結する。拡張エンコーダでは従来どおり一度に連結する。 | 全文を構築して返す。 |
+| `JSONEncoder.encode(o)` | 基底クラスでは文字列断片を最大1024個ずつ連結する。字下げ単位が空でなければ、走査中に長い字下げの展開を遅らせる。派生クラスを使う場合やインスタンスで `iterencode` を上書きした場合は従来どおり `self.iterencode(o)` の結果を一度に連結する。 | 全文を構築して返す。 |
 | `JSONEncoder.iterencode(o)` | 設定と変換関数を新しい `Session` に渡し、`session.iter_value(o, 0)` を返す。 | 入力の走査は反復開始時に進む。 |
 | `JSONEncoder.default(o)` | 基底実装は未対応型を示す `TypeError` を送出する。 | サブクラスは対応可能な型の値を返せる。 |
 
@@ -129,12 +130,12 @@ flowchart TD
 
 ### 4.1 内部インタフェース
 
-以下の担当モジュールはすべて `_encoding/` 内にある。内部で使う `Chunks` は `Generator[str, None, None]`、`Items` は `Generator[tuple[str, object], None, None]` を指す。これにより、内部の後始末で `close()` を呼べる。公開 API の `iterencode` は `Iterator[str]` を返す契約とし、サブクラスにはジェネレータの使用を求めない。オブジェクトの走査には `Mapping` の読み取り操作を使い、入力の判定には第4.2節の具体型を使う。
+以下の担当モジュールはすべて `_encoding/` 内にある。内部で使う `Chunks` は通常 `Generator[str, None, None]`（字下げの展開を遅らせる場合は `Generator[str | IndentedLine, None, None]`）、`Items` は `Generator[tuple[str, object], None, None]` を指す。これにより、内部の後始末で `close()` を呼べる。公開 API の `iterencode` は `Iterator[str]` を返す契約とし、サブクラスにはジェネレータの使用を求めない。オブジェクトの走査には `Mapping` の読み取り操作を使い、入力の判定には第4.2節の具体型を使う。
 
 | 担当 | 呼び出し | 契約 |
 | --- | --- | --- |
 | `engine` | `Session(options, fallback)` | `Options` と `Callable[[object], object]` を受け取る。`encoder` の型名に依存しない。 |
-| `engine` | `Session.iter_value(o, depth) → Chunks` | 1個の値を表す断片を生成する。最上位の深さは0。 |
+| `engine` | `Session.iter_value(o, depth, *, defer_after=None) → Chunks` | 1個の値を表す断片を生成する。最上位の深さは0。 |
 | `engine` | `_ArrayFrame` | 配列の所有者、深さ、イテレータ、項目区切りの状態を保持する。 |
 | `engine` | `_ObjectFrame` | オブジェクトの所有者、深さ、項目ジェネレータ、項目区切りの状態を保持する。 |
 | `engine` | `_FallbackFrame` | 変換関数の戻り値の処理が完了するまで、変換元の値を保持する。 |
@@ -146,7 +147,7 @@ flowchart TD
 | `members` | `name_token(name) → str` | 名前の同一性だけに使う正規化済みの文字列を返す。 |
 | `state` | `ActivePath.enter(o)`、`ActivePath.leave(o)` | 変換経路への登録と解除を行う。 |
 | `formatting` | `make_layout(indent, separators) → Layout` | 書式を検証し、実効値を決定する。 |
-| `formatting` | `Layout.before_item(first, depth) → str`、`Layout.before_close(empty, depth) → str` | 親の深さを受け取り、項目の直前または閉じ括弧の直前のテキストを返す。 |
+| `formatting` | `Layout.before_item(first, depth, defer_after)`、`Layout.before_close(empty, depth, defer_after)` | 項目の直前または閉じ括弧の直前のテキストを返す。字下げの深さが指定した上限を超える場合は `IndentedLine` を返す。 |
 
 ### 4.2 振り分けと型の扱い
 
@@ -279,7 +280,11 @@ flowchart TD
 | 名前の重複検査 | 開いている各辞書で登録済みの名前の個数、生成した名前とサロゲート対を正規化した名前の長さの総和に比例（それ以外の入力文字列は参照を再利用） | 各辞書の終了時。重複許可時は比較用辞書を作らない。 |
 | キーのソート | 処理中の各辞書で項目数に比例する参照列と作業領域 | 各辞書の終了時。ソートしない場合は項目を順次取得する。 |
 | 引用・字下げ | その時点の文字列のエスケープ後の長さと字下げ幅に依存 | 対象の断片を消費した後 |
-| 全文の連結 | 基底クラスの `dumps()` と `encode()` は出力全体と一定数ずつ連結した断片を保持する。個々の断片は1024個ずつ集約して解放する。拡張エンコーダは従来の連結を行う。 | 個々の断片は集約後、集約した断片は全文の連結後 |
+| 全文の連結 | 基底クラスでは最終文字列のほかに、最大1024断片ずつまとめた文字列と長い字下げ用の共有ブロックへの参照を保持する。 | 個々の断片は集約後、集約した断片は全文の連結後 |
+
+基底クラスの全文構築では、字下げが1024文字を超える場合、区切り文字と深さを `IndentedLine` で渡す。連結側は直前までの通常の断片をまとめ、区切り文字、LF、字下げ単位を2の累乗個繰り返した文字列への参照を並べる。例えば深さ13なら8、4、1単位のブロックを使う。ブロックは呼び出し内で必要になったときに作り、最後の `str.join` まで共有する。深さに比例して字下げが長くなるため、鎖状の入力では戻り値自体の長さが深さの二乗に比例する。
+
+逐次出力では各行の字下げを従来どおり文字列で返す。子に降りるときは1024文字を超える項目区切りを親フレームに保存せず、親の再開後に必要なら再計算する。
 
 `dump()` は全文の事前構築を避けるが、幅が広い辞書、非常に長い単一の文字列、変換関数が作る大きな値の分のメモリは必要である。出力先が `StringIO` の場合は出力先自身にも全文が残る。
 
