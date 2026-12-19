@@ -1,8 +1,16 @@
 """Validate formatting options and place separators between accepted items."""
 
 from dataclasses import dataclass
+from typing import NamedTuple
 
 _WHITESPACE = " \t\r\n"
+
+
+class IndentedLine(NamedTuple):
+    """A line break with indentation postponed until the final join."""
+
+    prefix: str
+    depth: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,11 +24,22 @@ class Layout:
             return ""
         return "\n" + self.indent_unit * depth
 
-    def before_item(self, first: bool, depth: int) -> str:
-        return ("" if first else self.item_separator) + self._line(depth + 1)
+    def before_item(
+        self, first: bool, depth: int, defer_after: int | None
+    ) -> str | IndentedLine:
+        prefix = "" if first else self.item_separator
+        if defer_after is not None and depth + 1 > defer_after:
+            return IndentedLine(prefix, depth + 1)
+        return prefix + self._line(depth + 1)
 
-    def before_close(self, empty: bool, depth: int) -> str:
-        return "" if empty else self._line(depth)
+    def before_close(
+        self, empty: bool, depth: int, defer_after: int | None
+    ) -> str | IndentedLine:
+        if empty:
+            return ""
+        if defer_after is not None and depth > defer_after:
+            return IndentedLine("", depth)
+        return self._line(depth)
 
 
 def _indent_unit(indent: object) -> str | None:

@@ -3,17 +3,26 @@
 import builtins
 from collections.abc import Callable, Generator, Iterator, Mapping
 from dataclasses import dataclass
-from typing import TypeGuard
+from typing import TypeGuard, overload
 
+from .formatting import IndentedLine
 from .members import iter_members
 from .options import Options
 from .scalars import literal_token
 from .state import ActivePath
 from .strings import quote
 
-_Chunks = Generator[str, None, None]
+_Chunks = Generator[str | IndentedLine, None, None]
+_MAX_CACHED_SEPARATOR = 1024
 _Members = Generator[tuple[str, object], None, None]
 _OBJECT_TYPES = (dict, getattr(builtins, "frozendict", dict))
+
+
+def _cached_separator(separator: str | IndentedLine | None) -> str | IndentedLine | None:
+    # A long separator per suspended parent would retain quadratic whitespace.
+    if isinstance(separator, str) and len(separator) > _MAX_CACHED_SEPARATOR:
+        return None
+    return separator
 
 
 def _is_object(value: object) -> TypeGuard[Mapping[object, object]]:
@@ -35,7 +44,7 @@ def _iter_custom_array(seq: list[object] | tuple[object, ...]) -> Iterator[objec
 class _ArrayFrame:
     owner: object
     depth: int
-    separator: str | None
+    separator: str | IndentedLine | None
     items: Iterator[object] | None = None
     first: bool = True
 
@@ -44,7 +53,7 @@ class _ArrayFrame:
 class _ObjectFrame:
     owner: object
     depth: int
-    separator: str | None
+    separator: str | IndentedLine | None
     items: _Members | None = None
     first: bool = True
 
@@ -74,7 +83,13 @@ class Session:
         finally:
             self._path.leave(frame.owner)
 
-    def iter_value(self, o: object, depth: int) -> _Chunks:
+    @overload
+    def iter_value(self, o: object, depth: int) -> Generator[str, None, None]: ...
+
+    @overload
+    def iter_value(self, o: object, depth: int, *, defer_after: int) -> _Chunks: ...
+
+    def iter_value(self, o: object, depth: int, *, defer_after: int | None = None) -> _Chunks:
         options = self._options
         layout = options.layout
         ensure_ascii, allow_nan = options.ensure_ascii, options.allow_nan
@@ -127,12 +142,12 @@ class Session:
                         for item in frame.items:
                             if first:
                                 first = False
-                                if prefix := layout.before_item(True, depth):
+                                if prefix := layout.before_item(True, depth, defer_after):
                                     yield prefix
                                 del prefix
                             else:
                                 if separator is None:
-                                    separator = layout.before_item(False, depth)
+                                    separator = layout.before_item(False, depth, defer_after)
                                 yield separator
                             if type(item) is int:
                                 yield str(item)
@@ -143,11 +158,13 @@ class Session:
                             ) is not None:
                                 yield token
                             else:
-                                frame.first, frame.separator = first, separator
+                                frame.first = first
+                                if separator is not frame.separator:
+                                    frame.separator = _cached_separator(separator)
                                 o, depth = item, depth + 1
                                 break
                         else:
-                            if suffix := layout.before_close(first, depth):
+                            if suffix := layout.before_close(first, depth, defer_after):
                                 yield suffix
                             yield "]"
                             self._release(stack.pop())
@@ -159,12 +176,12 @@ class Session:
                         for name, value in frame.items:
                             if first:
                                 first = False
-                                if prefix := layout.before_item(True, depth):
+                                if prefix := layout.before_item(True, depth, defer_after):
                                     yield prefix
                                 del prefix
                             else:
                                 if separator is None:
-                                    separator = layout.before_item(False, depth)
+                                    separator = layout.before_item(False, depth, defer_after)
                                 yield separator
                             yield quote(name, ensure_ascii=ensure_ascii)
                             yield layout.key_separator
@@ -177,11 +194,13 @@ class Session:
                             ) is not None:
                                 yield token
                             else:
-                                frame.first, frame.separator = first, separator
+                                frame.first = first
+                                if separator is not frame.separator:
+                                    frame.separator = _cached_separator(separator)
                                 o, depth = value, depth + 1
                                 break
                         else:
-                            if suffix := layout.before_close(first, depth):
+                            if suffix := layout.before_close(first, depth, defer_after):
                                 yield suffix
                             yield "}"
                             self._release(stack.pop())
